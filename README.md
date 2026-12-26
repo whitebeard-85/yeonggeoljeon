@@ -9,7 +9,7 @@ python -m http.server 8080
 브라우저에서 http://localhost:8080 를 열어 확인합니다.
 
 ## 배포
-개인 계정으로 GitHub CLI 인증을 완료했다면 PowerShell에서 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1` 대신 `.deploy.ps1`를 실행하거나 아래 수동 절차를 사용하세요.
+개인 계정으로 GitHub CLI 인증을 완료했다면 이 폴더의 deploy.ps1을 PowerShell에서 실행하거나 아래 수동 절차를 사용하세요.
 1. 개인 GitHub 계정에서 새 public repository (`yeonggeoljeon`) 생성.
 2. 이 폴더의 파일들을 main 브랜치에 업로드.
 3. Settings → Pages → Deploy from a branch → main / (root) → Save.

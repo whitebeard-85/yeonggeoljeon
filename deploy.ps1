@@ -18,8 +18,20 @@ if ($remotes -contains 'origin') {
 } else {
     Invoke-Gh repo create $repo --public --source . --remote origin --push --description '삼국지 영걸전 복각 유광판 프로젝트 공식 홈페이지'
 }
-$pages = & gh api "repos/$repo/pages" --jq .html_url 2>$null
-if ($LASTEXITCODE -ne 0) {
+# A new repository returns HTTP 404 until Pages is enabled.
+# Windows PowerShell 5.1 may treat native stderr as a terminating error.
+$previousPreference = $ErrorActionPreference
+try {
+    $ErrorActionPreference = 'Continue'
+    $pages = & gh api "repos/$repo/pages" --jq .html_url 2>&1
+    $pagesExitCode = $LASTEXITCODE
+} finally {
+    $ErrorActionPreference = $previousPreference
+}
+if ($pagesExitCode -ne 0) {
+    if (($pages | Out-String) -notmatch 'HTTP 404') {
+        throw ("Unable to query GitHub Pages: " + ($pages | Out-String))
+    }
     Invoke-Gh api --method POST "repos/$repo/pages" -f 'source[branch]=main' -f 'source[path]=/' --jq .html_url
 } else {
     Write-Host "Pages is already configured: $pages"

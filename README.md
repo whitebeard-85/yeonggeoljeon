@@ -1,25 +1,17 @@
-# 삼국지 영걸전 복각 유광판 공식 홈페이지
+# 삼국지 군웅록 · 영걸전 복각 유광판
 
-정적 HTML/CSS/JavaScript. 서버, 빌드 도구, 외부 라이브러리 없이 GitHub Pages로 배포할 수 있습니다.
+홈페이지: https://whitebeard-85.github.io/yeonggeoljeon/
 
-## 로컬 확인
-```powershell
-python -m http.server 8080
-```
-브라우저에서 http://localhost:8080 를 열어 확인합니다.
+게임 파일은 이 저장소의 [Releases](https://github.com/whitebeard-85/yeonggeoljeon/releases/latest)에 있습니다. v1.0.71까지의 지난 판은 [예전 저장소](https://github.com/whitebeard-85/sanguo-gunungrok/releases)에 있습니다.
 
-## 배포
-개인 계정으로 GitHub CLI 인증을 완료했다면 이 폴더의 deploy.ps1을 PowerShell에서 실행하거나 아래 수동 절차를 사용하세요.
-1. 개인 GitHub 계정에서 새 public repository (`yeonggeoljeon`) 생성.
-2. 이 폴더의 파일들을 main 브랜치에 업로드.
-3. Settings → Pages → Deploy from a branch → main / (root) → Save.
-4. 배포 주소 확인.
+## 관리
 
-## 유지보수
-- releases.js: 버전, 공식 배포 링크, 상태, 변경사항, SHA-256
-- index.html: 소개, 자료실, 설치 안내, 플레이 영상 링크
-- assets/hero.png: 독자적인 창작 콘셉트 아트 (실제 게임 스크린샷 아님)
-- style.css: 사이트 스타일
-- app.js: 모바일 내비게이션, 버전 카드, SHA-256 검사
+정적 HTML/CSS/JavaScript이고 GitHub Pages가 `main` 브랜치를 그대로 보여 줍니다.
 
-배포 파일은 권리와 배포 가능 여부가 확인된 공식 링크만 등록합니다. 원작 데이터 혹은 실행 파일은 포함하지 않았습니다. 대용량 파일은 GitHub Releases 또는 별도 정식 배포처를 이용하세요. SHA-256 검사에서는 브라우저 메모리에 파일을 읽으므로 큰 파일은 운영체제의 certutil -hashfile 파일명 SHA256 명령을 이용할 수 있습니다.
+- 새 판: Releases에 `…-windows.zip`과 `…-android.apk`를 함께 올리면 홈페이지의 내려받기 단추, 용량, SHA-256, 새 소식이 저절로 바뀝니다. 새 소식에는 배포 글의 `## 바뀐 점` 부분이 나옵니다.
+- `releases.js`: GitHub에 물어보지 못할 때 쓰는 예비 정보입니다. 가끔 최신 판으로 맞춰 두면 됩니다.
+- `index.html`, `style.css`, `app.js`: 홈페이지
+- `guide/`: 게임에 들어 있는 가이드의 온라인판
+- `assets/`: 게임 그림과 화면
+
+로컬에서 볼 때는 이 폴더에서 `python -m http.server 8080`을 실행하고 http://localhost:8080 을 엽니다.

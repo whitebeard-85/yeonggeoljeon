@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼국지 군웅록 가이드</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1b2733;--sub:#66727f;--card:#fff;--line:#e4e8ec;--soft:#eef2f6;--acc:#102a43;--gold:#c8963e;--band:#102a43;--pad:32px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12171d;--fg:#e6e9ed;--sub:#9aa6b2;--card:#1b222a;--line:#2d3641;--soft:#232c36;--acc:#e4bb72;--gold:#e4bb72}}
+:root[data-theme="dark"]{--bg:#12171d;--fg:#e6e9ed;--sub:#9aa6b2;--card:#1b222a;--line:#2d3641;--soft:#232c36;--acc:#e4bb72;--gold:#e4bb72}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;letter-spacing:-.2px}
+main{max-width:920px;margin:0 auto;padding:0 var(--pad) 72px;background:var(--bg)}
+b,strong{font-weight:700;color:var(--acc)}
+a{color:var(--acc);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.cover{margin:0 calc(var(--pad) * -1) 30px;background:var(--band);color:#fff}
+.cover img{display:block;width:100%;height:auto}
+.cover .txt{padding:30px var(--pad) 34px}
+.cover .eyebrow{font-size:13px;letter-spacing:3px;color:#e4bb72;font-weight:500}
+.cover h1{font-size:38px;line-height:1.3;margin:8px 0 10px;font-weight:800;letter-spacing:-1px;color:#fff}
+.cover p{color:#c9d3dd;margin:0}
+.chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.chips span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 13px;font-size:14px;color:#eef2f6}
+nav.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 0 20px}
+nav.toc a{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--fg);font-size:15px}
+nav.toc a:hover{border-color:var(--gold);text-decoration:none}
+nav.toc a b{color:var(--gold);font-weight:800;width:34px;flex:none}
+main>h2{display:flex;align-items:center;gap:14px;margin:56px calc(var(--pad) * -1) 26px;padding:24px var(--pad);background:var(--band);color:#fff;font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-.5px;scroll-margin-top:0}
+main>h2 i{font-style:normal;font-size:30px;font-weight:800;color:#e4bb72;letter-spacing:0}
+h3{font-size:20px;font-weight:700;color:var(--acc);margin:36px 0 12px;padding-left:12px;border-left:4px solid var(--gold);line-height:1.35;scroll-margin-top:12px}
+ul{padding-left:0;list-style:none;margin:10px 0 16px}
+li{position:relative;padding-left:16px;margin:7px 0}
+li:before{content:"";position:absolute;left:1px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+figure{margin:18px 0 24px}
+figure img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 12px rgba(16,42,67,.16);image-rendering:pixelated}
+figure.wide img{max-width:100%}
+figcaption{font-size:14px;color:var(--sub);margin-top:9px;text-align:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pair figure{margin:6px 0}
+.tw{overflow-x:auto;max-width:100%;margin:14px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:700;color:var(--acc);padding:10px 12px}
+tr:last-child td{border-bottom:0}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:13px 16px;margin:16px 0}
+.k{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:14px}
+.plus{color:#2a9d4b}.minus{color:#d9534f}
+@media (max-width:760px){:root{--pad:16px}.pair{grid-template-columns:minmax(0,1fr)}nav.toc{grid-template-columns:1fr}.cover h1{font-size:28px}main>h2{font-size:22px;padding:18px var(--pad);margin-top:40px}main>h2 i{font-size:24px}table{min-width:520px}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover"><img src="img/cover_main.png" alt="게임 메인 화면"><div class="txt"><div class="eyebrow">GAME GUIDE</div><h1>삼국지 군웅록 복각 유광판</h1><p>네 영웅의 이야기를 한 게임에서. 전투부터 보물, 숨은 무장까지 모든 시스템을 정리한 안내입니다.</p><div class="chips"><span>영걸전 · 유비</span><span>무제전 · 조조</span><span>손견전 · 손견</span><span>원소전 · 원소</span></div></div></header>
+
+<nav class="toc">
+<a href="#start"><b>01</b>시작하기</a>
+<a href="#main-screen"><b>02</b>메인 화면과 네 이야기</a>
+<a href="#title-menu"><b>03</b>이야기 타이틀 메뉴</a>
+<a href="#settings"><b>04</b>기능 설정</a>
+<a href="#war-screen"><b>05</b>전투 화면과 조작</a>
+<a href="#war-rules"><b>06</b>전투 규칙</a>
+<a href="#growth"><b>07</b>무장 성장</a>
+<a href="#treasure"><b>08</b>보물</a>
+<a href="#town"><b>09</b>마을</a>
+<a href="#hire"><b>10</b>등용과 숨은 무장</a>
+<a href="#story-extra"><b>11</b>이야기 전투의 추가 요소</a>
+<a href="#modes"><b>12</b>다른 모드</a>
+<a href="#cycle"><b>13</b>회차 · 난이도 · 시련</a>
+<a href="#record"><b>14</b>도감과 기록</a>
+<a href="#manage"><b>15</b>장수 관리</a>
+<a href="#phone"><b>16</b>휴대폰판 차이</a>
+<a href="#faq"><b>17</b>자주 묻는 질문</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="start"><i>01</i>시작하기</h2>
+<h3>실행과 설치</h3>
+<ul>
+<li>압축을 바탕 화면, 문서, D:\Games 처럼 쓰기가 되는 폴더에 풉니다. <b>C:\Program Files 안은 피하세요.</b> 저장이 막혀 세이브가 남지 않습니다. 폴더 경로에 한글이 있어도 괜찮습니다.</li>
+<li>압축 프로그램 안에서 바로 실행하지 말고, 꼭 푼 뒤 <b>「삼국지 군웅록.exe」</b>를 실행합니다. Windows 10 · 11 에서는 따로 설치할 것이 없습니다.</li>
+<li>옆에 있는 「삼국지 군웅록 본체.exe」가 실제 게임입니다. 런처가 이 이름으로 찾으니 <b>파일 이름을 바꾸지 마세요.</b></li>
+</ul>
+<h3>세이브와 설정이 저장되는 곳</h3>
+<div class="tw"><table>
+<tr><th>내용</th><th>위치 (게임 폴더 아래)</th></tr>
+<tr><td>영걸전 세이브</td><td>data\save</td></tr>
+<tr><td>원소전 · 손견전 · 무제전 세이브</td><td>data\save\yuanshao · sunjian · wuje</td></tr>
+<tr><td>기능 설정 값 (네 이야기 공용)</td><td>ko_settings.lua</td></tr>
+<tr><td>이야기마다의 기록 (도감 · 신무장 등록부 등)</td><td>영걸전 = ko_settings.lua, 나머지 = data\save\이야기\ko_settings.lua</td></tr>
+</table></div>
+<p>저장은 <b>100칸</b>(10칸씩 10쪽)이고, 목록 맨 아래 줄로 쪽을 넘깁니다. 자동 저장은 따로 A1~A3 세 칸을 돌려 씁니다.</p>
+<h3>새 판이나 다른 기기로 옮기기</h3>
+<ul>
+<li><b>PC 끼리 폴더째</b>: data\save 폴더와 ko_settings.lua 를 새 폴더에 복사합니다.</li>
+<li><b>저장 파일 옮기기</b>: 타이틀의 <a href="#title-menu">「저장 파일 옮기기」</a>에서 저장 100칸 · 자동 저장 · 전투 기록 · 기기 기록 · 신무장과 장수편집 그림을 zip 하나로 내보내고 가져옵니다. 가져올 때 지금 저장은 먼저 save_backup 에 보관하고, 같은 칸은 덮어씁니다. 받는 기기의 화면 설정은 그대로 두고 기록만 합칩니다.</li>
+</ul>
+<h3>백신이 막을 때</h3>
+<p>압축을 풀거나 실행할 때 Windows 보안이 파일을 지우거나 막으면 잘못된 탐지(오탐)입니다. 본체가 지워지면 런처가 복원하라는 창을 띄웁니다.</p>
+<ul>
+<li><b>가장 확실한 방법</b>: Windows 보안 → 바이러스 및 위협 방지 → 설정 관리 → 제외 추가 또는 제거 → 제외 추가 → 폴더 에서 게임 폴더를 등록한 뒤 다시 압축을 풉니다.</li>
+<li><b>이미 지워졌을 때</b>: Windows 보안 → 바이러스 및 위협 방지 → 보호 기록 → 해당 항목 → 작업 → 장치에서 허용. 복원만 하고 예외를 걸지 않으면 또 지워질 수 있습니다.</li>
+<li>알약 · V3 등 다른 백신도 「검사 제외」에 게임 폴더를 넣어 주세요.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="main-screen"><i>02</i>메인 화면과 네 이야기</h2>
+<figure><img src="img/stories_logos.png" alt="네 이야기의 로고"><figcaption>네 이야기의 로고. 이야기마다 자기 타이틀 그림과 지도, 대본을 씁니다.</figcaption></figure>
+<p>게임을 켜면 네 이야기 로고가 2×2 로 나오는 메인 화면입니다. 칸 순서는 윗줄 영걸전 · 무제전, 아랫줄 손견전 · 원소전입니다. 로고를 누르거나 방향키로 고른 뒤 Enter 로 들어갑니다. 오른쪽 아래 <b>「기능 설정」</b> 단추(또는 <span class="k">F</span>)로 <a href="#settings">기능 설정</a>을 엽니다. 이야기를 바꿔도 프로그램이 꺼지지 않고 그 자리에서 다시 불러옵니다.</p>
+<div class="tw"><table>
+<tr><th>이야기</th><th>주인공</th><th>이야기만의 특징</th></tr>
+<tr><td><b>영걸전</b></td><td>유비</td><td>삼형제 시점 외전, 역사 IF 셋, 전투 62곳의 보너스 목표, 와룡의 시련</td></tr>
+<tr><td><b>무제전</b></td><td>조조</td><td>이야기 IF 둘(여포 · 관우), 적벽의 시련, 외전 「하북의 네 기둥」 · 「좌자의 환술」</td></tr>
+<tr><td><b>손견전</b></td><td>손견</td><td>이야기 IF 셋(조무 · 능조 · 손책), 강동의 시련, 외전 「익양의 오호장」 · 「강동의 선인」</td></tr>
+<tr><td><b>원소전</b></td><td>원소</td><td>이야기 IF 둘(여포 · 장초), 관도의 시련, 외전 「여남의 세 형제」 · 「흑산의 선인」</td></tr>
+</table></div>
+<h3>이야기마다 따로인 것과 같이 쓰는 것</h3>
+<ul>
+<li><b>따로</b>: 세이브, 술집과 도감 명단, 신무장 등록부와 장수편집, 자유 전투 · 정벌 · 시련의 기록. 등장 무장의 출현 조건도 이야기마다 달라 무장 도감에 그 이야기 전투 이름으로 나옵니다.</li>
+<li><b>공용</b>: 기능 설정 값. <a href="#growth">무장 각성</a>을 네 이야기 모두 해금했는지의 기록도 함께 셉니다. 회차는 「새 게임+」에서 다른 이야기의 클리어 기록을 골라 이어받을 수 있습니다(<a href="#cycle">13절</a>).</li>
+<li>장수편집으로 바꾼 내용은 같은 무장이 다른 이야기에도 있으면 함께 적용할지 묻습니다. 그림은 그 조형을 쓰는 무장에게, 능력치는 이름까지 같은 무장에게 적용됩니다. 능력치만 바꿨을 때는 편집 화면을 나갈 때 묻습니다. 손견전의 오나라 마충은 동명이인이라 능력치를 다른 이야기와 주고받지 않으니, 손견전에서 직접 바꿔 주세요.</li>
+</ul>
+<p>숨은 무장의 조건 차이는 <a href="#hire">10. 등용과 숨은 무장</a>에 표로 모았습니다.</p>
+
+<!-- ============================================================ -->
+<h2 id="title-menu"><i>03</i>이야기 타이틀 메뉴</h2>
+<div class="tw"><table>
+<tr><th>메뉴</th><th>내용</th></tr>
+<tr><td>새 게임</td><td>이야기를 처음부터 시작합니다. 클래식 모드는 없고 늘 회차가 이어지는 방식입니다.</td></tr>
+<tr><td>새 게임+</td><td>한 번이라도 끝까지 깬 뒤에 나타납니다. 가장 높은 클리어 회차 +1 로 시작하고(다른 이야기의 기록도 고를 수 있음), 물려받을 항목을 먼저 고릅니다. <a href="#cycle">13절</a></td></tr>
+<tr><td>저장 불러오기</td><td>저장 100칸과 자동 저장.</td></tr>
+<tr><td>다른 모드</td><td>아래 표. 이야기 진행과 따로 즐기는 모드를 모았습니다.</td></tr>
+<tr><td>저장 파일 옮기기</td><td>zip 내보내기 · 가져오기. PC 와 휴대폰 사이에도 됩니다.</td></tr>
+<tr><td>장수 관리</td><td>신무장 등록 · 장수편집. <a href="#manage">15절</a></td></tr>
+<tr><td>도감</td><td>무장 도감 · 보물 도감. <a href="#record">14절</a></td></tr>
+<tr><td>메인으로</td><td>메인 화면으로 돌아가 이야기를 고릅니다.</td></tr>
+<tr><td>게임 종료</td><td></td></tr>
+</table></div>
+<h3>「다른 모드」 목록</h3>
+<div class="tw"><table>
+<tr><th>메뉴</th><th>한 줄 설명</th></tr>
+<tr><td><a href="#mode-tourney">무술 대회</a></td><td>무장 여덟이 겨루는 일기토 토너먼트. 세 번 이기면 우승.</td></tr>
+<tr><td><a href="#mode-free">자유 전투</a></td><td>이야기 전장을 원하는 설정으로 싸웁니다. 외전 전투와 마왕 토벌, 해하의 밤도 여기에 있습니다.</td></tr>
+<tr><td><a href="#mode-tower">와룡의 시련</a></td><td>여덟 겹 진을 연속으로 뚫는 도전. 다른 이야기에서는 이름이 적벽 · 강동 · 관도의 시련입니다.</td></tr>
+<tr><td><a href="#mode-conquest">정벌</a></td><td>갈림길 지도를 따라 세 구역 보스를 넘는 연속 전투.</td></tr>
+<tr><td><a href="#mode-puzzle">고사 재현 퍼즐</a></td><td>역사의 장면을 정해진 규칙으로 푸는 퍼즐 전투 8개.</td></tr>
+<tr><td><a href="#mode-foe">적 진영 외전</a></td><td>본편의 적이 되어 싸우는 세 막, 전투 아홉.</td></tr>
+</table></div>
+<p>방향키 ↑↓ 와 마우스로 고르고, Esc 또는 「돌아가기」로 첫 목록으로 돌아옵니다. 줄거리 보기는 없어졌습니다.</p>
+
+<!-- ============================================================ -->
+<h2 id="settings"><i>04</i>기능 설정</h2>
+<p>메인 화면의 「기능 설정」, 도시 화면의 기능 메뉴, 전투의 기능 메뉴(또는 <span class="k">F</span>)에서 엽니다. 값은 네 이야기가 함께 씁니다. 「확장」 줄은 메인 화면에서 열 때만 나옵니다.</p>
+<div class="pair">
+<figure><img src="img/기능설정_정리확인.png" alt="기능 설정 다음 쪽 (메인 화면)"><figcaption>메인 화면에서 연 다음 쪽. 맨 아래에 확장과 설정 초기화가 있습니다.</figcaption></figure>
+<figure><img src="img/기능설정_전투_틀.png" alt="전투 중 기능 설정"><figcaption>전투 중 틀 화면에서 연 모습. 확장 줄은 없습니다.</figcaption></figure>
+</div>
+<h3>앞 쪽: 소리 · 화면 · 속도</h3>
+<div class="tw"><table>
+<tr><th>항목</th><th>선택</th><th>설명</th></tr>
+<tr><td>음악 · 효과음</td><td>끔, 1~5</td><td>슬라이드로 조절합니다.</td></tr>
+<tr><td>배속</td><td>1배 · 1.5 · 2배 · 3배 · 5배</td><td>게임 전체 진행 속도.</td></tr>
+<tr><td>배율</td><td>끄기 · 1.5 · 2 · 전체</td><td>창을 키웁니다.</td></tr>
+<tr><td>전투 화면</td><td>틀 · 틀 맞춤 · 넓게</td><td><a href="#war-screen">5절</a>. 처음 값은 틀입니다.</td></tr>
+<tr><td>연출</td><td>1배 · 2배 · 4배</td><td>씨앗 상승, 경험치, 레벨업, 회심 섬광의 속도.</td></tr>
+<tr><td>대화</td><td>수동 · 느림 · 보통 · 빠름 · 매우</td><td>대사 자동 넘김. 누르고 있으면 빨리 넘어갑니다.</td></tr>
+</table></div>
+<h3>이 세이브에 적용되는 것 (도시 화면에서)</h3>
+<div class="tw"><table>
+<tr><th>항목</th><th>선택</th><th>설명</th></tr>
+<tr><td>모드</td><td>보통 · 도전 1~10</td><td><a href="#difficulty">난이도 표</a>. 회차 중에 바꿀 수 있습니다(21회차부터는 바닥 아래로 못 내립니다).</td></tr>
+<tr><td>코스트</td><td>없음 · 여유 · 보통 · 엄격</td><td>출진 코스트 제한.</td></tr>
+</table></div>
+<h3>전투 중에만 나오는 것</h3>
+<div class="tw"><table>
+<tr><th>항목</th><th>선택</th><th>설명</th></tr>
+<tr><td>이동 가속</td><td>켬 · 끔</td><td>부대 이동을 빠르게.</td></tr>
+<tr><td>책략 연출</td><td>켬 · 끔</td><td>책략 연출 보기.</td></tr>
+<tr><td>전투 대사</td><td>켬 · 끔</td><td>전투 중 대사 보기.</td></tr>
+</table></div>
+<h3>다음 쪽</h3>
+<div class="tw"><table>
+<tr><th>항목</th><th>선택 (처음 값 굵게)</th><th>설명</th></tr>
+<tr><td>일기토 수동조작</td><td><b>켬</b> · 끔</td><td>일기토에서 기술 카드를 직접 고릅니다.</td></tr>
+<tr><td>전투 장면</td><td>켬 · 내턴 · <b>끔</b></td><td>공격할 때 일기토 같은 전투 장면을 보여 줍니다. 내턴은 내 차례 공격만.</td></tr>
+<tr><td>등장 연출</td><td><b>전부</b> · 특별 · 끔</td><td>술집 무장을 등용할 때 나오는 등장 장면.</td></tr>
+<tr><td>적 성향</td><td>보기 · <b>끔</b></td><td>적의 행동 방식(대기 · 적극 · 고수 · 추격 등)을 표시합니다.</td></tr>
+<tr><td>적 턴 연출</td><td><b>보기</b> · 끝까지 · 생략</td><td>생략하면 적 차례를 대사만 남기고 건너뜁니다. 보기일 때는 <span class="k">Space</span>(휴대폰은 화면 누르기)로 그 차례를 건너뜁니다. 끝까지로 두면 실수로 눌러도 건너뛰지 않습니다.</td></tr>
+<tr><td>경험치</td><td>50%~300% (<b>100%</b>)</td><td>10% 단위 슬라이드.</td></tr>
+<tr><td>피해 변동</td><td><b>켬</b> · 끔</td><td>일반 공격 · 반격 피해가 ±10% 안에서 달라집니다.</td></tr>
+<tr><td>적 레벨</td><td><b>따라옴</b> · 원작</td><td>원작이면 이야기 전투의 적이 아군 레벨을 따라 오르지 않습니다. 도전 난이도의 적 레벨 +는 어느 쪽이든 붙습니다.</td></tr>
+<tr><td>배경 음악</td><td><b>새 곡</b> · 원본</td><td>이야기와 모드별로 묶은 새 음악 또는 원본.</td></tr>
+<tr><td>내비 바</td><td>숨김 · 표시</td><td>휴대폰판 전용.</td></tr>
+<tr><td>확장</td><td>열기</td><td>아래 표. 메인 화면에서 열 때만.</td></tr>
+<tr><td>설정 초기화</td><td>실행</td><td>설정만 처음 값으로 되돌립니다. 저장과 기록은 그대로입니다.</td></tr>
+</table></div>
+<h3>확장</h3>
+<p>기능 묶음을 하나씩 켜고 끕니다. 끄면 그 기능의 메뉴와 효과가 통째로 사라지며, 세이브와 기록은 지워지지 않습니다. 줄에 마우스를 올리면 설명이 나옵니다. 위협 범위 · 전투 미리보기 · 이동 범위 색 · 진형 · 전투 기록 · 자동 저장은 여기서 켜고 끄는 항목입니다. 다음 표는 대표 항목입니다.</p>
+<div class="tw"><table>
+<tr><th>묶음</th><th>항목</th></tr>
+<tr><td>전투 보조</td><td>전투 장면, 전투 미리보기, 위협 범위, 이동 공격 범위 표시, 전투 단축키, 전투 기록, 턴 되감기(게임 안 기능 이름은 「이 전투 처음부터」), 장비 비교</td></tr>
+<tr><td>성장 · 경제</td><td>코스트 보상, 회차 계승 선택 창, 병종 교환, 연무장</td></tr>
+<tr><td>콘텐츠</td><td>기록 도감, 무술 대회, 술집 조건, 술집 연전, 자유 전투, 외전과 와룡의 시련, 병종 도감, 무장 전적</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="war-screen"><i>05</i>전투 화면과 조작</h2>
+<h3>틀 · 틀 맞춤 · 넓게</h3>
+<p>기능 설정 「전투 화면」에서 고릅니다. 전투 중에도 바꿀 수 있습니다. 틀 맞춤은 틀과 모양이 같고 창 크기만 지도에 맞춰 달라집니다.</p>
+<div class="tw"><table>
+<tr><th></th><th>틀 · 틀 맞춤</th><th>넓게</th></tr>
+<tr><td>모양</td><td>원작 테두리와 오른쪽 상태판, 미니맵</td><td>창 전체가 지도, 위쪽 단추 줄과 오른쪽 아래 미니맵</td></tr>
+<tr><td>부대 정보</td><td>오른쪽 상태판. 마우스를 올려도 작은 창이 뜨지 않습니다.</td><td>마우스를 올리면 작은 상태창</td></tr>
+<tr><td>진형 · 연계 · 각성</td><td>상태판 기술 표 아래에 줄로</td><td>작은 상태창 안 줄로</td></tr>
+</table></div>
+<h3>틀은 12×10칸, 틀 맞춤은 지도에 맞춰 커집니다</h3>
+<p><b>틀</b>은 언제나 12×10칸(768×528)입니다. <b>틀 맞춤</b>을 고르면 창 크기가 전투마다 달라집니다. 창은 <b>지도의 세로 칸에 맞춰</b> 커지고, 가로는 원래 틀의 비율을 따릅니다. 최소는 12×10칸이고, 1080p 화면에서 배율을 끄면 최대 <b>25×19칸</b>까지 보입니다. 가로가 좁은 지도는 지도 폭까지만 넓어져 비율이 달라집니다. 대사 해설이 시작되기 전에 창 크기가 먼저 맞춰집니다.</p>
+<figure class="wide"><img src="img/틀_지도맞춤_큰지도.png" alt="큰 지도의 틀 화면"><figcaption>틀 맞춤, 큰 지도: 25×19칸까지 넓어진 창. 오른쪽 상태판에 「각성」 줄과 「진형」 줄이 보입니다.</figcaption></figure>
+<div class="pair">
+<figure><img src="img/틀_지도맞춤_작은지도.png" alt="작은 지도의 틀 화면"><figcaption>틀 맞춤, 작은 지도: 기본 크기(12×10칸)에 가까운 창.</figcaption></figure>
+<figure><img src="img/틀_지도맞춤_좁은지도.png" alt="좁은 지도의 틀 화면"><figcaption>틀 맞춤, 가로가 좁은 지도: 세로로 긴 창이 됩니다.</figcaption></figure>
+</div>
+<figure><img src="img/기능설정_전투_넓게.png" alt="넓게 화면"><figcaption>넓게 화면: 위쪽 단추 줄(기능 · 아군 · 적군 · 위협 · 지도 · 미행동 · 기록)과 오른쪽 아래 미니맵.</figcaption></figure>
+<h3>전투 대사 창은 말하는 무장을 따라갑니다</h3>
+<p>대사 창이 지도를 가리지 않게 말하는 무장 근처로 옵니다. 무장이 화면 위쪽이면 그 아래에, 아래쪽이면 그 위에 뜹니다. 지도에 없는 인물은 위아래를 번갈아 씁니다. 틀과 넓게 모두 같습니다.</p>
+<h3>조작과 단축키</h3>
+<div class="tw"><table>
+<tr><th>입력</th><th>동작</th></tr>
+<tr><td>왼쪽 클릭</td><td>부대 선택, 칸 선택, 결정. 빈 땅을 누르면 지형 정보.</td></tr>
+<tr><td>오른쪽 클릭 · <span class="k">Esc</span></td><td>취소, 기능 메뉴. 전체 위임 해제.</td></tr>
+<tr><td>방향키</td><td>지도 스크롤</td></tr>
+<tr><td><span class="k">Enter</span> · <span class="k">Space</span></td><td>턴 종료 (묻는 창이 뜹니다)</td></tr>
+<tr><td><span class="k">Space</span> (적 차례)</td><td>그 차례의 연출을 건너뜁니다</td></tr>
+<tr><td><span class="k">Tab</span></td><td>아직 행동하지 않은 아군으로 화면을 옮깁니다 (「미행동 N」 단추와 같음)</td></tr>
+<tr><td><span class="k">A</span> · <span class="k">E</span></td><td>아군 목록 · 적군 목록</td></tr>
+<tr><td><span class="k">V</span></td><td>승리조건</td></tr>
+<tr><td><span class="k">F</span></td><td>기능 설정</td></tr>
+<tr><td><span class="k">M</span></td><td>넓게 화면의 미니맵 숨기기 · 보이기</td></tr>
+<tr><td><span class="k">L</span></td><td>전투 기록</td></tr>
+<tr><td><span class="k">R</span></td><td>이 전투 처음부터</td></tr>
+</table></div>
+<h3>기능 메뉴</h3>
+<p>턴종료 · 전군위임 · 전체위임 · 승리조건 · 기능설정 · 불러오기 · 저장 · 게임종료에, 전체 위협 표시 · 전투 기록 · 이 전투 처음부터 · 시련 · 축복(21회차부터)이 더해집니다. 전투 중 저장과 불러오기는 난이도와 상관없이 됩니다.</p>
+<h3>위협 범위와 이동 범위</h3>
+<ul>
+<li><b>위협 범위</b>: 적을 고르면 그 부대의 공격이 닿는 범위가 칠해집니다. 「위협」 단추 또는 기능 메뉴 「전체 위협 표시」로 모든 적의 범위를 한꺼번에 봅니다.</li>
+<li><b>범위 색</b>: 아군 이동은 보라, 적군 이동은 황토, 공격 · 책략 · 도구 대상은 빨강 상자입니다.</li>
+<li>지도 위 ▲▼ 는 병종 상성 표시입니다.</li>
+</ul>
+<h3>미니맵</h3>
+<p>미니맵을 누르거나 끌면 화면이 그 자리로 움직입니다. 행동을 마친 아군은 회색으로 보입니다.</p>
+<h3>미리보기</h3>
+<figure><img src="img/w03_magpreview.png" alt="책략 미리보기"><figcaption>책략 미리보기: 대상, 성공률(70% 이상 초록, 40~69% 노랑, 그 아래 빨강), 피해 또는 회복, 효과, 책략 소모와 경험.</figcaption></figure>
+<p>공격 미리보기는 「공격」과 「반격」 칸으로 나뉘어 피해, 병력 막대, 사기를 보여 줍니다. 피해 변동이 켜져 있으면 범위로 나오고 쓰러뜨릴 수 있는지도 표시합니다. 보정은 병종상성 · 진형 · 지형 · 특기로 나누어 보여 주며, 초록이 이득, 빨강이 손해입니다.</p>
+<h3>전군위임과 전체위임</h3>
+<ul>
+<li><b>전군위임</b>: 이번 차례 남은 아군을 맡깁니다.</li>
+<li><b>전체위임</b>: 전투가 끝날 때까지 매 차례를 맡깁니다. 화면 위에 「전체위임 중 (Esc · 오른쪽 단추: 해제)」가 뜨고, 레벨업 창은 잠깐 보인 뒤 저절로 넘어갑니다.</li>
+</ul>
+<h3>이 전투 처음부터</h3>
+<p>기능 메뉴 또는 <span class="k">R</span>. 지금까지 한 행동을 모두 없애고 전투를 첫 턴(배치 뒤)부터 다시 합니다. 이야기 전투에서만 됩니다. 한 턴 전으로 되돌리는 기능이 아니라 전투 전체를 되돌립니다.</p>
+<h3>전투 기록</h3>
+<p>「기록」 단추, 기능 메뉴, <span class="k">L</span>. 공격 · 책략 · 도구의 결과를 차례별로 남깁니다(병력, 격파, 혼란, 독, 사기, 책략치). 전체 · 아군 · 적군으로 거르고 이동 · 대기 줄을 켜고 끕니다. 전투 중 저장에는 기록도 함께 남아 불러오면 돌아옵니다. 자동 진형과 부상병 회복도 한 줄씩 남습니다.</p>
+<h3>전투 장면</h3>
+<figure class="wide"><img src="img/틀_전투장면_확인.png" alt="전투 장면"><figcaption>기능 설정 「전투 장면」을 켰을 때. 양쪽 무장의 병력 · 사기 · 책략 · 공방 보정 · 지형 · 상태가 나옵니다.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="war-rules"><i>06</i>전투 규칙</h2>
+<h3>승리와 패배</h3>
+<figure><img src="img/w05_target.png" alt="승리조건 창"><figcaption>승리조건 창. 승리 조건 아래에 노란 보너스 목표와 현상수배가 함께 나오며, 이루면 □ 가 ■ 로 채워집니다.</figcaption></figure>
+<h3>병종과 상성</h3>
+<p>게임 자료의 값입니다. 상성 우위 병종을 공격하면 피해가 크게 늘고, 미리보기에 「병종상성」으로 나옵니다. 무장 정보의 병종 그림을 누르거나 병종 도감을 보면 공격 범위까지 확인합니다.</p>
+<div class="tw"><table>
+<tr><th>병종</th><th>공격</th><th>방어</th><th>이동</th><th>상성 우위</th><th>설명</th></tr>
+<tr><td>단병</td><td>80</td><td>80</td><td>4</td><td rowspan="3">궁병계</td><td>대각선 공격 가능, 초급 보병</td></tr>
+<tr><td>중보병</td><td>120</td><td>120</td><td>4</td><td>중급 보병, 방벽</td></tr>
+<tr><td>근위병</td><td>120</td><td>160</td><td>5</td><td>고급 보병</td></tr>
+<tr><td>궁병</td><td>60</td><td>80</td><td>4</td><td rowspan="3">기병계</td><td>초급 원거리</td></tr>
+<tr><td>노병</td><td>120</td><td>80</td><td>4</td><td>사거리 더 넓음</td></tr>
+<tr><td>연노병</td><td>160</td><td>100</td><td>4</td><td>사거리 발군</td></tr>
+<tr><td>경기병</td><td>120</td><td>60</td><td>6</td><td rowspan="3">보병계</td><td>이동과 공격이 뛰어남</td></tr>
+<tr><td>중기병</td><td>140</td><td>100</td><td>5</td><td>대각선 공격 가능, 공방이 뛰어남</td></tr>
+<tr><td>친위대</td><td>160</td><td>120</td><td>6</td><td>대각선 공격 가능, 고급 고속 기병</td></tr>
+<tr><td>산적</td><td>100</td><td>80</td><td>4</td><td rowspan="3">창병계</td><td>대각선 공격 가능, 반격 가능, 산지 · 황무지에 강함</td></tr>
+<tr><td>악적</td><td>120</td><td>100</td><td>4</td><td>반격 가능, 지형 책략</td></tr>
+<tr><td>의적</td><td>140</td><td>120</td><td>4</td><td>반격 가능, 궁극의 적병</td></tr>
+<tr><td>창병</td><td>100</td><td>80</td><td>4</td><td rowspan="3">무술가</td><td>기병계의 상성 우위를 받지 않음</td></tr>
+<tr><td>장창병</td><td>140</td><td>120</td><td>4</td><td>상하좌우 두 칸까지 공격</td></tr>
+<tr><td>호위병</td><td>150</td><td>140</td><td>5</td><td>상하좌우 두 칸까지 공격, 이동과 방어가 뛰어남</td></tr>
+<tr><td>무술가</td><td>140</td><td>120</td><td>5</td><td>적병계 · 나무인형 · 흙인형</td><td>반격</td></tr>
+<tr><td>맹수사</td><td>190</td><td>80</td><td>4</td><td>이민족</td><td>공격이 강하고 지형 이점이 큼</td></tr>
+<tr><td>이민족</td><td>140</td><td>160</td><td>5</td><td>무녀</td><td>매우 용맹</td></tr>
+<tr><td>무녀</td><td>160</td><td>160</td><td>5</td><td>맹수사</td><td>반격, 두 번 공격</td></tr>
+<tr><td>전차</td><td>140</td><td>140</td><td>6</td><td>궁병계 · 발석거</td><td>반격, 불리한 지형에선 이동 반</td></tr>
+<tr><td>발석거</td><td>180</td><td>80</td><td>3</td><td>기병계 · 돌기병 · 인형</td><td>사거리가 매우 김</td></tr>
+<tr><td>돌기병</td><td>150</td><td>110</td><td>6</td><td>보병계 · 전차</td><td>이동이 빠른 원거리, 반격</td></tr>
+<tr><td>요술사</td><td>40</td><td>40</td><td>4</td><td>없음</td><td>거의 모든 책략, 책사 보정</td></tr>
+<tr><td>모사</td><td>40</td><td>40</td><td>4</td><td>없음</td><td>공격 · 회복 · 강화 책략, 책사 보정</td></tr>
+<tr><td>군악대</td><td>40</td><td>40</td><td>4</td><td>없음</td><td>아군 사기 회복</td></tr>
+<tr><td>보급대</td><td>40</td><td>40</td><td>3</td><td>없음</td><td>보급 지원</td></tr>
+<tr><td>민중</td><td>40</td><td>40</td><td>3</td><td>없음</td><td>공격 못 함</td></tr>
+<tr><td>유협</td><td>180</td><td>180</td><td>6</td><td>고급 병종 다수</td><td>무예가 깊은 호협 (호적의 병종)</td></tr>
+<tr><td>궁요희</td><td>140</td><td>110</td><td>5</td><td>기병계</td><td>붙은 적은 검, 두 칸 안은 활</td></tr>
+<tr><td>기관사</td><td>125</td><td>120</td><td>5</td><td>기병계</td><td>두 칸 안을 쏘고 군량 보급</td></tr>
+<tr><td>무희</td><td>70</td><td>90</td><td>5</td><td>없음</td><td>격려 · 원조 · 간호</td></tr>
+<tr><td>검무희</td><td>110</td><td>90</td><td>5</td><td>없음</td><td>칼춤, 격려 · 원조 · 간호</td></tr>
+<tr><td>선인</td><td>120</td><td>110</td><td>5</td><td>없음</td><td>산과 숲을 넘음, 오행 술법 · 치유</td></tr>
+<tr><td>나무인형</td><td>130</td><td>150</td><td>4</td><td>다수</td><td>공격에 독, 책략에 약한 듯</td></tr>
+<tr><td>흙인형</td><td>140</td><td>150</td><td>4</td><td>다수</td><td>공격에 혼란</td></tr>
+<tr><td>한고제</td><td>130</td><td>130</td><td>5</td><td>모든 병종</td><td>유방 전용, 세 칸 검, 견제 · 격려 · 원조</td></tr>
+<tr><td>서초패왕</td><td>170</td><td>140</td><td>6</td><td>모든 병종</td><td>항우 전용, 네 칸 창</td></tr>
+<tr><td>마왕</td><td>150</td><td>130</td><td>7</td><td>모든 병종</td><td>마왕 전용, 떠다님, 다섯 칸 마기, 모든 책략</td></tr>
+</table></div>
+<p>요술사 · 모사는 <b>공격 책략 위력 +20%, 받는 물리 피해 −15%, 성채 · 병영 · 마을 · 가옥의 적에게도 화계</b>를 씁니다. 적 책사도 같습니다.</p>
+<p>모사는 강화 책략 <b>분기</b>(레벨 10, 아군 한 부대 공격 +20%)와 <b>강진</b>(레벨 15, 방어 +20%)도 씁니다. 책략치 12, 쓴 턴을 포함해 3턴이고 겹쳐 쌓이지 않습니다. <b>모방</b> 특기로 옆 모사에게 빌려 쓸 수 있고, 적군 모사도 씁니다. 우군과 위임 중인 부대는 쓰지 않습니다.</p>
+<p>창병은 레벨 15에 <b>장창병지침서</b>로 장창병이, 장창병은 레벨 30에 <b>호위병지침서</b>로 호위병이 됩니다. 중보병 · 근위병지침서를 파는 도구점과 특산품 상인이 함께 팝니다.</p>
+<h3>특기</h3>
+<p>역천개명으로 새길 수 있는 별 등급입니다. 게임 안에서는 특기 칸을 눌러 설명을 봅니다.</p>
+<div class="tw"><table>
+<tr><th>등급</th><th>특기</th></tr>
+<tr><td>1성</td><td>위풍 강인 멸화 낙석 간파 복병 치료 보급</td></tr>
+<tr><td>2성</td><td>용무 수계 화계 보복 침착 강궁 강기 향도</td></tr>
+<tr><td>3성</td><td>수습 속공 근신 정병 반격 결전 파적 견고</td></tr>
+<tr><td>4성</td><td>웅사 불굴 맹장 무쌍 강행 포진 회격 위압</td></tr>
+<tr><td>5성</td><td>명경 신산 배수 공심 백출 난사 숙려 선공</td></tr>
+<tr><td>6성</td><td>낙사 등갑 공성 난무 용담 심모 반살 결사</td></tr>
+<tr><td>7성</td><td>수신 화신 독계 패기 지리 인도 파진 지낭</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>분류</th><th>특기와 효과</th></tr>
+<tr><td>능력</td><td><b>용무 · 강인</b> 레벨당 공격 · 방어 +4 (무쌍이 있으면 안 붙음). <b>무쌍</b> 레벨당 공방 +5. <b>웅사</b> 레벨에 따라 병력 상한 증가. <b>위풍</b> 사기 상한 증가. <b>속공</b> 이동 범위 증가. <b>강궁 · 강기</b> 원거리 · 기병을 이끌 때 공방 증가.</td></tr>
+<tr><td>회복</td><td><b>치료</b> 매 턴 병력. <b>수습</b> 매 턴 병력 · 사기 (치료 · 침착과 겹침). <b>침착</b> 거짓정보 면역, 매 턴 사기 회복, 혼란 해제. <b>백출</b> 매 턴 책략치. <b>보급</b> 받는 보급 책략 효과 증가.</td></tr>
+<tr><td>반격</td><td><b>반격</b> 공격받은 뒤 확률 반격, 못 하는 병종도 하게 됨. <b>보복</b> 반격률 증가(무력/150 → 무력/100). <b>반살</b> 반드시 반격. <b>결사</b> 반격을 한 번 더. <b>회격</b> 반격 피해가 줄지 않음. <b>선공</b> 상대 공격 전에 먼저 반격을 노림. <b>결전</b> 적의 반격에 되받아 반격. <b>파적</b> 공격할 때 반격을 받지 않음.</td></tr>
+<tr><td>공격</td><td><b>강공</b> 반드시 치명타. <b>위압</b> 사기를 더 떨어뜨림. <b>충살</b> 반드시 혼란. <b>관통</b> 뒤의 부대에 추가 공격. <b>공심</b> 적 병력 일부 흡수. <b>인도</b> 첫 공격으로 쓰러뜨리면 한 번 더. <b>연환</b> 쓰러뜨릴 때마다 다시. <b>분전</b> 범위 안 다른 적 모두에게 한 번씩. <b>패기</b> 공격 범위 증가(이미 넓은 병종 제외). <b>파진</b> 공격 시 늘 상성 우위. <b>공성</b> 성지 · 성문 · 성채 · 병영 · 가옥의 적에게 +20%. <b>난사 · 난무</b> 명령으로 여러 적 공격.</td></tr>
+<tr><td>방어</td><td><b>견고</b> 받을 때 늘 상성 우위. <b>낭고</b> 반드시 막아냄, 한 번 피해는 최대 병력 1/5까지, 치명타 면역. <b>고수</b> 낭고와 같은 방어 + 료래래(턴마다 주위 2칸 상대 부대 사기 -5). <b>경국</b> 받는 피해 감소. <b>등갑</b> 받는 피해 절반, 수계 면역, 화계 피해 두 배. <b>불굴 · 맹장 · 배수</b> 병력을 잃을수록 방어 · 공격 · 공방 강화(함께 쌓임). <b>근신</b> 공격을 낮추고 방어를 올림. <b>포진</b> 통솔자면 전군, 아니면 자신의 방어 강화. <b>용담</b> 포위되면 공방 상승. <b>정병</b> 불리해도 사기 유지. <b>호시</b> 공격 책략 면역.</td></tr>
+<tr><td>지휘</td><td><b>호위</b> 주위 2칸 아군이 받는 물리 공격을 대신 받음(병력 30% 이상, 혼란 아닐 때, 책략 · 관통 · 난사 제외). <b>도발</b> 주위 3칸 적이 먼저 노림. 방패에도 호위가 붙어 있습니다.</td></tr>
+<tr><td>이동 · 지형</td><td><b>강행</b> 돌격 이동. <b>향도</b> 지형 추가 소모 무시, 공격할 때 상대의 지형 · 진형 방어 무시. <b>복병</b> 삼림 · 산지 · 성지 · 성채 · 병영 · 가옥에서 공격 +20, 숨었다 나오면 강화.</td></tr>
+<tr><td>책략</td><td><b>수계 · 화계 · 낙석</b> 위력 증가. <b>낙사</b> 낙석 성공 시 혼란. <b>신산</b> 성공률 증가. <b>간파</b> 적 성공률 저하. <b>멸화 · 명경</b> 화계 · 공격 책략 방어. <b>숙려</b> 책략치 소모 절반. <b>심모</b> 공격 책략 위력 크게 상승. <b>지낭</b> 단일 공격 책략이 두 번. <b>지리</b> 지형 제약 없음. <b>독계</b> 독 책략 + 위력 증가. <b>수신 · 화신</b> 그 책략 사용 + 면역. <b>기술</b> 인접 부대의 책략을 빌려 씀. <b>낙뢰 · 천문</b> 뇌계 책략(천문은 날씨도).</td></tr>
+<tr><td>고유 합성 천부</td><td><b>호치</b>(허저) 강공 · 호위 · 도발. <b>악래</b>(전위) 선공 · 호위. <b>충의</b>(관평) 침착 · 호위. <b>호주</b>(주태) 연환 · 호위. <b>장판</b>(장비) 위압 · 도발. <b>패왕</b> 강공 · 선공. <b>천명</b> 인덕 · 수습 · 낭고. <b>수경</b> 기술 · 신산 · 간파. <b>독수</b> 공격이 맞으면 3턴 독. <b>마왕</b> 책략 위력 +50%, 책략이 두 번. <b>별희</b> 침착 + 차례마다 주위 2칸 아군 사기 +5.</td></tr>
+</table></div>
+<h3>책략</h3>
+<p>괄호는 소비 책략치입니다. 무장의 병종과 레벨에 따라 익힙니다. 숙려가 있으면 절반입니다.</p>
+<div class="tw"><table>
+<tr><th>계통</th><th>책략</th><th>쓸 수 있는 곳 · 효과</th></tr>
+<tr><td>화계</td><td>초열(4) 화룡(8) 맹화(12) 대초열(16) 대화룡(20)</td><td>적이 평원 · 삼림 · 초원 · 성지에 있을 때, 비 오는 날 불가. 지리면 어디서나.</td></tr>
+<tr><td>수계</td><td>소용돌이(6) 탁류(10) 해일(14) 대소용돌이(18) 대탁류(22)</td><td>적이 평원 · 교량에 있을 때. 지리면 어디서나.</td></tr>
+<tr><td>낙석</td><td>낙석(8) 산사태(12) 토석류(16) 대낙석(20) 대산사태(24)</td><td>적이 산지 · 황무지에 있을 때. 지리면 어디서나.</td></tr>
+<tr><td>혼란</td><td>거짓정보(8) 위병(16) 위장(24) 팔진(64)</td><td>적을 혼란시킵니다. 팔진은 여럿에게.</td></tr>
+<tr><td>사기 저하</td><td>견제(4) 도발(8) 위압(12)</td><td></td></tr>
+<tr><td>사기 회복</td><td>격려(4) 지원(8) 고무(12) 대격려(16) 대지원(24) 대고무(32)</td><td></td></tr>
+<tr><td>병력 회복</td><td>원조(6) 보급(12) 구제(18) 대원조(24) 대보급(32) 대구제(40)</td><td></td></tr>
+<tr><td>간호</td><td>간호(12) 치유(20) 구명(28) 인덕(12) 대덕(24)</td><td>독을 풉니다. 인덕은 주변 아군 병력 · 사기 회복.</td></tr>
+<tr><td>독</td><td>독연(8) 독무(24)</td><td>살아남은 대상을 독연 75% 3턴, 독무 50% 2턴 독에 걸리게 합니다.</td></tr>
+<tr><td>뇌계</td><td>낙뢰(28) 대낙뢰(40)</td><td></td></tr>
+<tr><td>신</td><td>화신(42) 수신(44)</td><td>같은 이름 특기가 있어야 합니다.</td></tr>
+</table></div>
+<p>기록 화면의 병종 도감에서 그 병종이 몇 레벨에 무엇을 익히는지 봅니다. 책략 피해는 지형 · 진형 방어를 받지 않습니다.</p>
+<h3>진형 12종</h3>
+<figure><img src="img/f01_formpick.png" alt="진형 고르기"><figcaption>진형 고르기 창. 위가 익힌 진형, 회색은 아직 못 익힌 진형(레벨 또는 병법서).</figcaption></figure>
+<div class="tw"><table>
+<tr><th>진형</th><th>지형</th><th>공격</th><th>방어</th><th>활 공/방</th><th>이동</th><th>특수</th></tr>
+<tr><td>어린</td><td>평지</td><td class="plus">+20%</td><td class="minus">-10%</td><td>–</td><td>–</td><td>돌격: 근접 공격 피해 +10%</td></tr>
+<tr><td>학익</td><td>평지</td><td>0</td><td class="plus">+5%</td><td>+15/0</td><td>–</td><td>일제: 대상 옆 아군 1명당 +5% (최대 +15%)</td></tr>
+<tr><td>봉시</td><td>산악</td><td class="plus">+20%</td><td class="minus">-5%</td><td>–</td><td>–</td><td>돌격</td></tr>
+<tr><td>추행</td><td>평지</td><td class="plus">+5%</td><td class="minus">-5%</td><td>–</td><td>+1</td><td>기동</td></tr>
+<tr><td>장사</td><td>산악</td><td class="plus">+5%</td><td class="minus">-5%</td><td>–</td><td>+1</td><td>기동</td></tr>
+<tr><td>안행</td><td>평지</td><td>0</td><td>0</td><td>+20/+10</td><td>–</td><td>사격</td></tr>
+<tr><td>형액</td><td>산악</td><td class="minus">-10%</td><td class="plus">+10%</td><td>–</td><td>-1</td><td>학익의 일제 보너스를 받지 않음</td></tr>
+<tr><td>방원</td><td>평지</td><td class="minus">-5%</td><td class="plus">+20%</td><td>0/+20</td><td>–</td><td>철벽: 거점에서 받는 반격 절반</td></tr>
+<tr><td>언월</td><td>평지</td><td class="plus">+10%</td><td class="plus">+5%</td><td>–</td><td>–</td><td>회심 10% (피해 1.5배)</td></tr>
+<tr><td>기형</td><td>평지</td><td>0</td><td>0</td><td>–</td><td>–</td><td>부상병: 잃은 병력 20% 다음 턴 회복</td></tr>
+<tr><td>구행</td><td>산악</td><td>0</td><td>0</td><td>+15/0</td><td>–</td><td>부상병</td></tr>
+<tr><td>수진</td><td>수상</td><td class="plus">+10%</td><td class="plus">+5%</td><td>-5/+5</td><td>–</td><td>수상에서만, 받는 수계 피해 절반</td></tr>
+</table></div>
+<ul>
+<li><b>지형 궁합</b>: 삼림 · 산지 · 절벽은 산악, 하천 · 탁류는 수상, 나머지는 평지입니다. 서 있는 칸과 맞지 않으면 플러스 보정이 절반이 되고 특수가 꺼집니다.</li>
+<li><b>익히기</b>: 처음에 2개, 그 뒤 레벨 10마다 하나씩 무장마다 정해진 순서로 익힙니다. 나머지는 <a href="#books">병법서</a>로 익힙니다.</li>
+<li><b>바꾸기</b>: 전투 중 부대 명령 「진형」(그 부대 행동 끝), 도시 기능 메뉴 「진형 편성」, 출진 편성 카드의 진형 칸. 일괄변경도 됩니다.</li>
+<li><b>자동 진형</b>: 진형을 고르지 않은 무장은 자기 편 차례가 시작될 때마다 서 있는 칸에 맞는 진형을 익힌 것 중에서 고릅니다. 공격 우선, 원거리 병종은 활 공격 우선, 요술사 · 모사는 방원입니다. 적과 우군도 같고, 거점에서 시작한 적은 방원을 익혔으면 방원으로 지킵니다. 전투 기록에 「자동 진형: ○○」이 남습니다.</li>
+</ul>
+<figure><img src="img/f02_formcity.png" alt="진형 편성"><figcaption>도시 기능 메뉴 「진형 편성」. 노란 글씨가 지정한 진형, 자동은 차례마다 지형에 맞춥니다.</figcaption></figure>
+<h3>연계</h3>
+<p>거리 조건이 없습니다. <b>같은 편으로 함께 전장에 있으면</b> 켜지고, 복병 · 증원은 나타난 뒤부터, 퇴각하면 꺼집니다. 적으로 나와도 켜집니다. 상태판과 작은 상태창의 「연계」 줄에 마우스를 올리면 주는 특기가 보입니다. 한 무장이 여러 연계를 함께 받습니다.</p>
+<div class="tw"><table>
+<tr><th>연계</th><th>멤버</th><th>조건</th><th>주는 특기</th></tr>
+<tr><td>도원결의</td><td>유비 · 관우 · 장비</td><td>둘 이상 (셋이면 정병 더)</td><td>맹장 · 불굴</td></tr>
+<tr><td>이세 결의</td><td>관흥 · 장포</td><td>둘</td><td>속공 · 용무</td></tr>
+<tr><td>적벽 부부</td><td>주유 · 소교</td><td>둘</td><td>화계 · 신산</td></tr>
+<tr><td>봉의정 부부</td><td>여포 · 초선</td><td>둘</td><td>무쌍 · 수습</td></tr>
+<tr><td>오호대장군</td><td>관우 · 장비 · 조운 · 마초 · 황충</td><td>전원</td><td>위압 · 강기</td></tr>
+<tr><td>와룡봉추</td><td>제갈량 · 방통</td><td>전원</td><td>화계 · 간파</td></tr>
+<tr><td>촉한 사상</td><td>제갈량 · 장완 · 비위</td><td>전원</td><td>명경 · 침착</td></tr>
+<tr><td>서량 마씨</td><td>마등 · 마초 · 마대</td><td>전원</td><td>강기 · 용무</td></tr>
+<tr><td>여포 팔건장</td><td>장료 · 학맹 · 조성 · 위속 · 송헌 · 후성</td><td>둘 이상</td><td>정병</td></tr>
+<tr><td>하북 사정주</td><td>안량 · 문추 · 장합 · 고람</td><td>둘 이상</td><td>강기</td></tr>
+<tr><td>강동 십이호신</td><td>정보 · 황개 · 한당 · 장흠 · 주태 · 진무 · 감녕 · 능통 · 서성 · 반장 · 정봉</td><td>둘 이상</td><td>반격</td></tr>
+<tr><td>동오 4대 도독</td><td>주유 · 노숙 · 여몽 · 육손</td><td>전원</td><td>간파</td></tr>
+<tr><td>오자양장</td><td>장료 · 악진 · 우금 · 장합 · 서황</td><td>전원</td><td>포진</td></tr>
+<tr><td>선인 연계</td><td>좌자 · 선자</td><td>둘</td><td>신산 · 지리</td></tr>
+<tr><td>강동 연계</td><td>손상향 · 유비</td><td>둘</td><td>반격 · 보복</td></tr>
+<tr><td>이교 연계</td><td>대교 · 소교</td><td>둘</td><td>숙려, 회복 ×1.3</td></tr>
+<tr><td>수경 연계</td><td>사마휘 + 제갈량 또는 방통</td><td>둘</td><td>신산 · 백출</td></tr>
+<tr><td>와룡 부부</td><td>황월영 · 제갈량</td><td>둘</td><td>수습 · 지리</td></tr>
+<tr><td>기관 연계</td><td>황월영 + 목인 또는 토인</td><td>둘</td><td>무쌍 · 불굴</td></tr>
+<tr><td>패왕 별희</td><td>우희 · 항우</td><td>둘</td><td>숙려 · 불굴</td></tr>
+</table></div>
+<p>같은 무장의 사본 둘은 한 명으로 셉니다. <a href="#kinship">무장 인연</a> 3단계를 마친 짝은 함께 출진하면 공격 · 책략 피해 +10% 가 따로 붙습니다.</p>
+<h3>지형</h3>
+<p>평원 · 삼림 · 산지 · 하천 · 교량 · 성벽 · 성지 · 초원 · 마을 · 절벽 · 성문 · 황무지 · 울타리 · 성채 · 병영 · 군량고 · 보물고 · 가옥 · 화염 · 탁류가 있습니다. 칸의 공방 효과와 이동 비용은 병종마다 다르니 빈 칸을 눌러 지형 정보로, 또는 상태 창의 보정으로 확인합니다.</p>
+<ul>
+<li><b>거점</b>(성채 · 성문 · 병영 · 마을 · 가옥 · 군량고 · 보물고)에 선 적은 방원을 쓰면 잘 안 무너집니다. 향도로 방어를 무시하거나, 공성으로 때리거나, 지리와 책사의 화계로 태우세요.</li>
+</ul>
+<h3>피해 변동</h3>
+<p>일반 공격과 반격 피해가 ±10% 안에서 달라집니다. 기능 설정 「피해 변동」으로 끕니다. 책략 피해는 해당하지 않습니다.</p>
+<h3>상태 이상</h3>
+<div class="tw"><table>
+<tr><th>상태</th><th>효과</th><th>푸는 법</th></tr>
+<tr><td>혼란</td><td>제대로 행동하지 못합니다. 호위도 못 합니다.</td><td>침착 · 격려 계열 · 간호 계열</td></tr>
+<tr><td>독</td><td>매 턴 최대 병력의 10% 감소, 병력 1 은 남습니다. 겹치면 남은 턴만 늘어납니다.</td><td>간호 계열</td></tr>
+<tr><td>사기 저하</td><td>사기가 줄어듭니다. 공격받거나 위압 · 견제로.</td><td>격려 계열 · 수습 · 침착</td></tr>
+</table></div>
+<h3>병력 상한</h3>
+<p>병력은 999,999 까지 담깁니다. 도전 10 과 시련으로 적 병력이 크게 불어나도 안전합니다. 소지금 상한도 999,999 입니다.</p>
+
+<!-- ============================================================ -->
+<h2 id="growth"><i>07</i>무장 성장</h2>
+<p>도시 화면의 <b>무장</b> 메뉴: 무장 정보 · 도구 교환 · 씨앗 정련 · 역천개명 · 천공개물 · 집단 수련 · 씨앗 사용 · 병서 읽기 · 병종 교환 · 연무장 · 술 겨루기 · 무술 대회 · 창고 · 무장 각성(해금 뒤).</p>
+<h3>레벨과 능력치</h3>
+<ul>
+<li>레벨 상한은 99 입니다. 무력 · 지력 · 통솔 상한은 회차에 따라 오릅니다(<a href="#cycle">13절</a>).</li>
+<li><b>씨앗 사용</b>: 무력 · 지력 · 통솔 · 경험의 씨앗을 도시에서 씁니다. <b>씨앗 정련 · 집단 수련</b>으로 씨앗을 얻습니다.</li>
+<li>100 을 넘은 능력치는 1점당 공격력 · 방어력이 0.5% 오릅니다.</li>
+</ul>
+<h3>연무장</h3>
+<p>금으로 뒤처진 무장의 레벨을 올립니다. 한도는 목록 맨 위 「한도」 줄에서 <b>가장 높은 무장과 같게 ~ −5</b> 중에 고릅니다(처음 −3). 값은 올리는 한 레벨마다 그때 레벨 × 10금입니다(Lv9 → Lv27 = 3,150금). 1 · 5 · 10레벨 또는 끝까지, 「모두 훈련」으로 전원을 올립니다. 금이 모자라면 가장 낮은 무장부터 고르게 올립니다. 병력과 책략치는 새 레벨에 맞게 차고, 그 레벨의 기술 · 책략도 익힙니다.</p>
+<h3>병종 교환</h3>
+<p>금을 내고 병종을 바꿉니다. 전용 병종은 해당 무장의 것입니다.</p>
+<h3>역천개명</h3>
+<p>무장 메뉴 「역천개명」. 천부나 특기 칸 하나를 금을 내고 다른 특기로 바꿉니다.</p>
+<ul>
+<li><b>등급 제한</b>: 무장의 기본 능력이 높을수록 높은 별을 못 고릅니다. 기준 능력이 94 이하면 2성, 89 이하 3성, 84 이하 4성, 79 이하 5성, 74 이하 6성, 69 이하 7성이 열립니다.</li>
+<li><b>회차 완화</b>: 위 기준이 2회차부터 회차당 +5(최대 +15) 느슨해지고, 지난 회차 최저 난이도가 도전 6 이상이면 더 느슨해집니다.</li>
+<li><b>비용</b>: 기준 능력 × 100금에서 별 하나당 15% 씩 오릅니다.</li>
+</ul>
+<h3>천공개물</h3>
+<p>장비에 특기를 새깁니다. 새긴 특기는 비용의 95% 를 돌려받고 지울 수 있습니다. 원래 붙어 있던 특기는 지울 수 없고, 방패 5종처럼 새길 수 없는 물건도 있습니다.</p>
+<h3 id="books">병법서</h3>
+<figure><img src="img/f03_books.png" alt="병서 읽기"><figcaption>무장 메뉴 「병서 읽기」. 읽으면 그 진형을 익히고 책이 없어집니다.</figcaption></figure>
+<p>진형마다 1권. 이야기 전투의 보너스 목표 보상과 마을 특산품 상인에서 얻습니다. 어디서 얻는지는 진형 도감에서 진형에 마우스를 올리면 나옵니다.</p>
+<h3>장비</h3>
+<ul>
+<li>장비 칸은 무기 · 방어구 · 보조 셋이고, 가방 8칸에 든 것 중에서 고릅니다. 무장 정보의 칸을 누르면 낄 수 있는 도구가 나옵니다.</li>
+<li>우리 편은 고른 장비가 계속 유지되고, 칸이 비거나 가방에서 없어졌을 때만 저절로 채웁니다.</li>
+<li><b>장비 비교</b>: 도구 교환에서 넘길 도구를 고른 뒤 다른 무장을 가리키면 공격 · 방어 · 능력 · 특기 변화를 미리 보여 줍니다.</li>
+<li>가방이 찬 채 보상을 받으면 창고로, 창고도 차면 자리가 있는 다른 아군에게 갑니다.</li>
+</ul>
+<h3>보물</h3>
+<p>전용 보물 · ★ 각성 · 새 보물은 <a href="#treasure">8. 보물</a>에 모았습니다.</p>
+
+<h3>무장 각성</h3>
+<p>병종과 조형을 그대로 둔 채 공격 · 방어 보정, 특기, 일부는 이동을 더합니다. 이름이 노랗게, 얼굴에 액자가 붙고, 기술 표 아래에 「각성」 줄이 생깁니다.</p>
+<div class="tw"><table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>해금</td><td>그 이야기를 <b>도전 3 이상</b>으로 클리어(그 회차 최저 난이도 기준). 해금한 이야기에서만 메뉴가 나옵니다.</td></tr>
+<tr><td>어디서</td><td>무장 메뉴 「무장 각성」. 효과 목록은 기록 화면 「무장 각성」 탭.</td></tr>
+<tr><td>조건</td><td>레벨 40 이상</td></tr>
+<tr><td>비용</td><td>5,000 + 1,000 × 코스트 금, 코스트 +1 (네 이야기를 모두 해금하면 금 절반)</td></tr>
+<tr><td>되돌리기</td><td>가능하지만 금은 돌려받지 못합니다.</td></tr>
+<tr><td>적용</td><td>우리 편일 때만입니다. 적군에게는 없고, 정벌에서는 표시와 효과가 없습니다.</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="treasure"><i>08</i>보물</h2>
+<p>이번 판의 가장 큰 변화 중 하나입니다. 원작에 있던 보물에 더해 <b>이름 있는 무장 297명의 전용 보물과 그 ★ 각성판</b>이 들어와, 보물 도감에 모을 보물이 <b>317종, ★ 각성판 296종</b>이 되었습니다. 네 이야기 모두에서 같은 규칙으로 씁니다.</p>
+<figure><img src="img/t_treasure.png" alt="전용 보물과 ★ 각성판 그림 12종"><figcaption>전용 보물 예시. 왼쪽 그림이 원본, 오른쪽이 ★ 각성판입니다.</figcaption></figure>
+
+<h3>전용 보물</h3>
+<ul>
+<li>이름 있는 무장마다 자기 이름이 붙은 보물이 하나씩 있습니다. 관우의 청룡언월도, 곽가의 십승십패론, 조인의 번성철벽갑, 공손찬의 백마의종처럼 그 인물다운 물건입니다.</li>
+<li>전용 보물은 <b>영걸전에도 나오는 무장</b>에게 있습니다. 무제전 · 손견전 · 원소전에만 나오는 무장은 전용 보물이 없습니다. 술집에서 고용할 때 확인 창에 「전용 보물: ○○」 또는 「전용 보물 없음」이 나옵니다.</li>
+<li><b>그 무장이 우리 편이 되면 가방에 들어옵니다</b>(회차마다 한 번, 가방이 차면 창고로).</li>
+<li><b>전용 특기는 주인이 들었을 때만</b> 켜집니다. 다른 무장이 들면 수치만 받습니다.</li>
+<li>청룡언월도(관우) · 장팔사모(장비) · 방천화극(여포) · 자웅쌍검(유비) · 의천검(조조)처럼 원작에 있던 명품도 같은 체계로 들어왔습니다. 청강검은 하후은이 주인이고 조운도 함께 씁니다.</li>
+<li>장비 칸은 무기 · 방어구 · 보조 셋이고, 무장 정보창의 칸을 눌러 가방에서 고릅니다.</li>
+</ul>
+
+<h3>종류와 수치</h3>
+<p>수치는 주인의 무력 · 지력 · 통솔 중 가장 높은 값으로 정한 등급을 따릅니다(S 95 이상 · A 88~94 · B 80~87 · C 70~79 · D 69 이하). 아래는 대표값이고 일부 명품은 다릅니다.</p>
+<div class="tw"><table>
+<tr><th>종류</th><th>주는 것</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>무기</td><td>공격 · 무력</td><td>13 · +8</td><td>11 · +6</td><td>9 · +5</td><td>7 · +4</td><td>5 · +3</td></tr>
+<tr><td>책략 무기</td><td>책략 공격 · 지력</td><td>12 · +8</td><td>10 · +6</td><td>8 · +5</td><td>6 · +4</td><td>4 · +3</td></tr>
+<tr><td>병서</td><td>방어 · 지력</td><td>12 · +6</td><td>10 · +5</td><td>8 · +4</td><td>6 · +3</td><td>4 · +2</td></tr>
+<tr><td>갑옷</td><td>방어 · 통솔</td><td>-</td><td>11 · +5</td><td>9 · +4</td><td>7 · +3</td><td>5 · +2</td></tr>
+<tr><td>말</td><td>통솔 · 이동</td><td>-</td><td>+3 · +2</td><td>-</td><td>+2 · +1</td><td>+1 · +1</td></tr>
+</table></div>
+
+<h3>★ 각성</h3>
+<ul>
+<li>주인이 보물을 <b>장비하고</b> 싸워 조건을 채우면, 이긴 전투가 끝날 때 대사와 함께 <b>★ 판</b>으로 깨어납니다. 진행은 보물 설명 끝 「각성: …」에 나옵니다.</li>
+<li>조건은 보물마다 다릅니다: <b>격파</b> 수(163명) · <b>책략으로 격파</b> 수(88명) · <b>들고 이긴 전투</b> 수(44명). 장비는 일기토도 함께 세고, 조운은 한 전투에서 여럿을 쓰러뜨려야 합니다. 등급이 높을수록 많이 요구합니다(예: 관우 격파 30, 여포 격파 40, 유비 승리 25, 곽가 책략 격파 25).</li>
+<li>★ 판은 주된 수치가 +4, 능력이 +3 오릅니다(예: 청룡언월도 공격 11 · 무력 +8 → 공격 15 · 무력 +11). 말은 통솔 +3과 방어 4를 얻습니다.</li>
+<li>★ 을 주인이 들면 전용 특기에 더해 <b>각성 특기</b>까지 켜집니다(예: 관우 고수 + 위압).</li>
+<li>이야기 · 외전 · 시련에서 셉니다. 자유 전투 · 마을 다시 전투에서는 세지 않고, 정벌에서는 그 판에서만 씁니다.</li>
+<li>깨어난 ★ 은 주인이 이야기상 잠시 떠나 있어도(관우 외전 때의 장비 등) <b>그대로 남습니다</b>.</li>
+<li>다음 회차에도 ★ 로 쓰려면 <b>도구 장비를 물려받아야</b> 합니다. 그 회차의 최저 난이도가 <b>도전 3 이상</b>이고 계승 창에서 「도구 장비」를 켠 경우입니다(<a href="#cycle">13. 회차</a>). 그러지 않으면 ★ 각성도 사라져 다음 회차에 원본부터 다시 깨웁니다. 물려받았다면 주인이 처음엔 적으로 나와도(2회차 여포 등) ★ 은 남습니다. 그 무장이 적으로 나오는 전투 동안만 원본을 들고, 전투가 끝나면 다시 ★ 입니다. 각성 진행 수는 회차마다 새로 셉니다.</li>
+</ul>
+
+<h3>현상수배 새 보물</h3>
+<p>현상수배 최고 등급 보상으로 얻는, 주인 없는 보물 여섯 가지입니다. 누가 들어도 특기가 켜집니다.</p>
+<div class="tw"><table>
+<tr><th>이름</th><th>종류</th><th>수치</th><th>특기</th></tr>
+<tr><td>호뢰영기</td><td>병서</td><td>방어 10 · 통솔 +3</td><td>정병</td></tr>
+<tr><td>하비쇄갑</td><td>갑옷</td><td>방어 13 · 통솔 +5</td><td>불굴</td></tr>
+<tr><td>백마은안</td><td>말</td><td>통솔 +3 · 이동 +1</td><td>강행</td></tr>
+<tr><td>장판단창</td><td>무기</td><td>공격 14 · 무력 +5</td><td>공심</td></tr>
+<tr><td>이릉화선</td><td>책략 무기</td><td>공격 6 · 책략 12 · 지력 +6</td><td>심모</td></tr>
+<tr><td>동작비록</td><td>병서</td><td>방어 12 · 지력 +8 · 통솔 +4</td><td>지리</td></tr>
+</table></div>
+
+<h3>적이 드는 보물</h3>
+<ul>
+<li>적으로 나온 무장도 2회차부터 또는 도전 5 이상에서 자기 전용 보물을 듭니다. 도전 9 이상이면 ★ 을 듭니다.</li>
+<li>회차가 오르면 위 · 오 주요 장수가 진짜 명품도 듭니다(2회차 하나, 3회차부터 둘).</li>
+<li>적이 쓰러져도 보물을 떨구지 않습니다. 등용하면 자기 전용 보물을 가져옵니다.</li>
+</ul>
+
+<h3>모으기</h3>
+<ul>
+<li>우리 편이 가졌거나 전투에서 적이 든 것을 보면 <b>보물 도감</b>에 그림이 열립니다. 원본과 ★ 은 따로 기록되고, 회차와 세이브를 넘어 쌓입니다. 자세한 내용은 <a href="#record">14. 도감과 기록</a>을 보세요.</li>
+<li>도구 교환 화면에서 건넬 보물을 고르면 받는 무장의 장비와 수치를 비교해 보여 줍니다.</li>
+<li>안 쓰는 보물은 창고에 맡겨 둘 수 있습니다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="town"><i>09</i>마을</h2>
+<h3>걷기</h3>
+<div class="pair">
+<figure><img src="img/c01_hall.png" alt="회의장"><figcaption>회의장. 오른쪽 위 화살표로 거리에 나갑니다.</figcaption></figure>
+<figure><img src="img/c02_street.png" alt="거리"><figcaption>거리. 주민이나 문 이름표를 누르면 그 앞까지 걸어갑니다.</figcaption></figure>
+</div>
+<ul>
+<li>자유 행동 중 회의장 화살표로 거리에 나갑니다. 왼쪽 위 화살표는 회의장, 왼쪽 아래 화살표는 「마을 밖」(지역 지도)입니다.</li>
+<li>주민 대사는 이야기 진행에 맞게 바뀝니다. 다른 이야기에서는 걸을 수 있는 마을이 그 이야기의 도시 가운데 일부입니다.</li>
+<li>거리에서는 등용 · 무장 · 상점 단추를 씁니다. 저장과 설정은 회의장에서 합니다.</li>
+</ul>
+<figure><img src="img/c04_region.png" alt="지역 지도"><figcaption>지역 지도. 들어갈 수 있는 마을과 다시 싸울 수 있는 전장에만 이름표가 붙고, 왼쪽 위 「돌아가기」로 처음 마을로 돌아갑니다.</figcaption></figure>
+<h3>주점 대화 등용과 호감</h3>
+<div class="pair">
+<figure><img src="img/k15_list.png" alt="주점 목록"><figcaption>주점의 무장 목록. 카드 위 관계 단계, 아래 호감 막대.</figcaption></figure>
+<figure><img src="img/c03_inn.png" alt="주점"><figcaption>주점 안. 주인에게 말을 걸면 무장 목록, 술꾼에게 말을 걸면 소문입니다.</figcaption></figure>
+<figure><img src="img/k16_menu.png" alt="만남"><figcaption>만남: 상성 · 호감 · 등용 가능성 · 남은 이야기 · 시도 · 금.</figcaption></figure>
+<figure><img src="img/k17_choice.png" alt="이야기"><figcaption>이야기: 무장의 화제에 대답 셋 중 하나를 고릅니다.</figcaption></figure>
+</div>
+<div class="tw"><table>
+<tr><th>행동</th><th>횟수</th><th>효과</th></tr>
+<tr><td>이야기</td><td>전투마다 3번</td><td>맞는 대답 <span class="plus">+15</span>, 무난 <span class="plus">+3</span>, 어긋남 <span class="minus">-8</span>. 한 바퀴 돈 화제는 맞혀도 조금만 오릅니다.</td></tr>
+<tr><td>등용 시도</td><td>전투마다 1번</td><td>성공률 = 호감 − 난이도, 5~95%. 비용은 예전 고용가의 25%.</td></tr>
+<tr><td>금을 준다</td><td>실패 뒤 1번</td><td>시도 비용의 절반. 성격에 따라 호감이 오르거나 내립니다.</td></tr>
+<tr><td>보물을 준다</td><td>회차에 1번</td><td>장비 중이 아닌 도구 하나. 좋아하는 종류일수록 많이 오릅니다. 전용 보물은 줄 수 없습니다.</td></tr>
+</table></div>
+<ul>
+<li><b>상성</b>: 주군과 궁합이 좋으면 등용이 쉽고 나쁘면 어렵습니다. 도감과 만남 창에 나옵니다.</li>
+<li><b>감복</b>: 이야기 전투에서 그 무장을 격파하거나 일기토로 이기면 호감이 오르고, 다음에 그 일을 기억합니다.</li>
+<li><b>마음을 얻음</b>: 등용에 성공하면 「지금 데려가겠습니까?」를 묻습니다. 아니요면 나중에 그 주점에서 무료입니다. 다음 회차부터는 대화 없이 고용합니다.</li>
+<li><b>연고</b>: 술집 무장은 연고 마을에 갈 수 있으면 늘 그 주점에 있습니다. 갈 수 없을 때는 방랑하니 소문으로 찾습니다. 무장 도감의 연고 줄에 나옵니다.</li>
+<li><b>소문</b>: 술꾼에게 말을 걸면 다른 마을 무장의 위치를 알려 줍니다.</li>
+</ul>
+<h3>상점과 특산품</h3>
+<p>도구상 외에, 마을마다 그 마을에서만 파는 <b>특산품 상인</b>이 있습니다. 시기에 따라 물건이 바뀌고, 진형 병법서도 일부 마을에서 팝니다. 값과 위치는 특산품 도감에서 봅니다.</p>
+<h3>창고</h3>
+<p>무장 메뉴 「창고」. 소지품을 160칸까지 맡기고 찾습니다. 아군 무장이 이야기상 적 쪽으로 빠질 때 그 소지품도 창고에 들어옵니다. 잠시 떠나는 무장(서주 뒤 조운 등)은 자기 소지품을 들고 가지만, 들고 있던 <b>남의 전용 보물</b>은 창고(차면 다른 아군)에 맡기고 갑니다. 창고에 맡긴 전용 보물은 불러오기 · 회차와 상관없이 그대로 있습니다.</p>
+<h3>술 겨루기</h3>
+<p>무장 메뉴 「술 겨루기」. 대표 한 명이 손님과 차례로 겨뤄 쓰러질 때까지 이긴 수가 기록입니다. 기록을 넘어 처음 이긴 N번째마다 200 + 20N 금을 받습니다.</p>
+<div class="pair">
+<figure><img src="img/d01_intro.png" alt="술 겨루기 시작"><figcaption>시작 화면.</figcaption></figure>
+<figure><img src="img/d04_rules.png" alt="규칙"><figcaption>규칙.</figcaption></figure>
+<figure><img src="img/d03_tip.png" alt="대표 고르기"><figcaption>대표 고르기. 주량 큰 순서입니다.</figcaption></figure>
+<figure><img src="img/d05_board.png" alt="대결"><figcaption>대결. 상대 취기는 표정으로만 보입니다.</figcaption></figure>
+<figure><img src="img/d06_between.png" alt="판 사이"><figcaption>판 사이: 해장국 · 안주 · 정탐 중 하나.</figcaption></figure>
+<figure><img src="img/d07_boss.png" alt="보스"><figcaption>보스 판에는 특별 규칙이 붙습니다.</figcaption></figure>
+</div>
+<ul>
+<li>취기 100 이면 쓰러집니다. 번갈아 권하며, 12번 뒤로는 큰 사발만 나옵니다.</li>
+<li><b>큰 사발</b> 둘 다 20, 내 무력이 높으면 상대가 더 마십니다. <b>권주</b> 둘 다 8, 내 지력이 높으면 상대가 더 마십니다. <b>안주</b> 내 취기 −12 (연전 전체 처음 3개, 많아야 5개).</li>
+<li>주량은 무력 · 통솔 · 레벨로 정해지고 술꾼(장비 · 허저 · 순우경 · 노지심 · 무송 · 손권)은 +20. 지력 85 이상이면 상대 취기가 숫자로 보입니다.</li>
+<li>이기면 취기가 반으로 줄고 해장국(−12) · 안주 +1 · 정탐 중 하나를 고릅니다. 기록은 최대 30.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>번째</th><th>보스</th><th>규칙</th></tr>
+<tr><td>4</td><td>노지심</td><td>사발만 받는다. 권주하면 취기가 내려간다</td></tr>
+<tr><td>8</td><td>무송</td><td>큰 사발 열여덟을 비우면 쓰러진다</td></tr>
+<tr><td>9</td><td>손견</td><td>취기 80 을 넘으면 한 번 숨을 돌린다 (−10)</td></tr>
+<tr><td>10</td><td>목인</td><td>큰 사발이 반만 스며든다</td></tr>
+<tr><td>11</td><td>여포</td><td>권주하면 성을 내며 다음에 큰 사발 두 개</td></tr>
+<tr><td>12</td><td>진평</td><td>표정을 속인다</td></tr>
+<tr><td>13</td><td>호적</td><td>큰 사발을 받으면 다음에 1.5배로 갚는다</td></tr>
+<tr><td>15</td><td>주유</td><td>권주가 통하지 않고, 권하는 잔은 늘 1.3배</td></tr>
+<tr><td>16</td><td>초선</td><td>내 취기를 수치로 볼 수 없다</td></tr>
+</table></div>
+<p>보스를 이기면 그 무장이 술집 조건을 채웁니다. <b>사천성을 그 판까지 깨도</b> 같습니다. 사천성은 도시 화면 오른쪽 위 주군 얼굴을 50번 누르면 시작합니다. 이야기에 따라 9 · 15번째 보스는 그 이야기의 사정에 맞는 다른 무장일 수 있습니다.</p>
+<h3 id="mode-tourney">무술 대회</h3>
+<div class="pair">
+<figure><img src="img/m02_pick.png" alt="무장 고르기"><figcaption>무장 고르기. 마우스를 올리면 무력과 일기토 기술 9가지.</figcaption></figure>
+<figure><img src="img/m03_bracket.png" alt="대진표"><figcaption>대진표. 세 번 이기면 우승입니다.</figcaption></figure>
+</div>
+<ul>
+<li>타이틀 「다른 모드」(무장 고르기 또는 무작위 무장) 또는 무장 메뉴에서 합니다.</li>
+<li>도시에서는 참가비 500금, 우승 상금 5,000금. 상금은 전투에서 이길 때마다 한 번만 걸립니다.</li>
+<li>대진표의 「한 번에 진행」을 누르면 남은 경기를 일기토 없이 무력과 레벨로 한꺼번에 정합니다. 상금과 우승 기록은 똑같이 받습니다.</li>
+<li>문관 병종은 빠집니다. 우승과 4강 횟수는 <a href="#hire">숨은 무장 조건</a>에 쓰입니다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="hire"><i>10</i>등용과 숨은 무장</h2>
+<h3>술집</h3>
+<p>이야기 진행이나 조건을 채운 무장이 연고 주점과 도시의 「등용」 목록에 나옵니다. 이야기 전투 뒤 차례로 열리고, 조건은 무장 도감에서 마우스를 올리면 나옵니다. 고용 레벨은 아군 수준에 맞춰지고, 이미 등용한 무장은 명단에 나오지 않습니다. 2회차부터 해금된 무장의 비용은 절반입니다.</p>
+<h3>이야기 무장 조기 등용</h3>
+<ul>
+<li><b>2회차부터</b>, 지난 회차에 한 번이라도 아군이었던 이야기 무장을 그 무장이 처음 합류하기 전까지 주점에서 등용합니다.</li>
+<li>이미 등용했으면 합류 장면과 설득은 짧은 대사로 바뀌고, 합류 레벨 보너스는 붙지 않습니다.</li>
+<li>이야기상 <b>적으로 나오는 전투</b>에서는 그 전투에만 빠지고, 끝나면 레벨 · 병종 · 장비 그대로 돌아옵니다. 그 무장이 적으로 나오는 일기토 · 설득은 그대로입니다.</li>
+<li>일기토 · 설득처럼 두 무장이 만나면 일어나는 사건은 적 차례에 적이 먼저 다가와 붙어도 일어납니다.</li>
+<li>이야기 중 떠나는 무장에게는 카드와 고용 창에 경고가 뜨고, 떠날 때 낸 금을 돌려받습니다.</li>
+</ul>
+<h3>숨은 무장 · 특별 무장 (영걸전)</h3>
+<div class="tw"><table>
+<tr><th>무장</th><th>병종</th><th>조건</th></tr>
+<tr><td>노지심</td><td>무술가</td><td>술 겨루기 4번째</td></tr>
+<tr><td>무송</td><td>무술가</td><td>술 겨루기 8번째</td></tr>
+<tr><td>목인</td><td>나무인형</td><td>술 겨루기 10번째 + 무술 대회 우승 1회</td></tr>
+<tr><td>진평</td><td>모사</td><td>술 겨루기 12번째 또는 무술 대회 4강 1회</td></tr>
+<tr><td>호적</td><td>유협</td><td>술 겨루기 13번째 + 무술 대회 우승 2회</td></tr>
+<tr><td>초선</td><td>무녀</td><td>술 겨루기 16번째</td></tr>
+<tr><td>여포</td><td>술집 사본</td><td>술 겨루기 11번째 + 서주 2번째 전투 후 + 무술 대회 우승 3회</td></tr>
+<tr><td>주유</td><td>술집 사본</td><td>술 겨루기 15번째 + 3장 성도 전투 후 + 자유 전투 승리 5회</td></tr>
+<tr><td>토인</td><td>흙인형</td><td>자유 전투 마왕 토벌 클리어 + 4장 진입</td></tr>
+<tr><td>황월영</td><td>기관사</td><td>와룡의 시련 제5진 돌파 + 목인 아군</td></tr>
+<tr><td>사마휘</td><td>선인</td><td>와룡의 시련 제8진 돌파 + 제갈량 · 방통 아군</td></tr>
+<tr><td>대교 · 소교</td><td>무희</td><td>2장 장판파 전투 후</td></tr>
+<tr><td>손상향</td><td>궁요희</td><td>3장 공안 전투 후</td></tr>
+<tr><td>좌자 · 선자</td><td>선인</td><td>3장 이릉 전투 후</td></tr>
+<tr><td>올돌골</td><td>이민족</td><td>3장 이릉 전투 후</td></tr>
+<tr><td>조조군 핵심 9명</td><td></td><td>2회차부터, 3장 이릉 전투 후 (하후돈 · 곽가 · 가후 · 방덕 · 하후연 · 서황 · 전위 · 허저 · 사마의)</td></tr>
+<tr><td>조조</td><td>경기병</td><td>3회차부터, 3장 이릉 전투 후</td></tr>
+<tr><td>공수 · 한복 · 맹탄 · 변희 · 왕식 · 진기 · 배원소 · 호반</td><td></td><td>관우 외전 ① 클리어 + 2장 고성 재회 이후</td></tr>
+</table></div>
+<h3>네 조건 숨은 무장</h3>
+<p>조건을 모두 채우면 술집 목록 맨 뒤에 나타납니다. 도감의 이름과 얼굴도 그때까지 가려집니다.</p>
+<div class="tw"><table>
+<tr><th>무장</th><th>영걸전 조건</th><th>다른 이야기에서 달라지는 것</th></tr>
+<tr><td><b>유방</b> (한고제)</td><td>옥새를 지닌 무장 · 책략으로 적 부대 격파 50회 · 도전 3 이상으로 한중왕 즉위 도달 · 지력 90 이상 아군 5명</td><td>도달 지점: 무제전 3장 위진화하, 손견전 제3장 영웅의 말로, 원소전 3장 한중 쟁탈전</td></tr>
+<tr><td><b>항우</b> (서초패왕)</td><td>패왕지검을 지닌 무장 · 전투 승리 70회 · 도전 3 이상으로 제4장 도달 · 관우 · 장비 · 조운 · 마초 · 황충 레벨 45</td><td>다섯 명: 무제전 하후돈 · 하후연 · 허저 · 장료 · 서황 / 손견전 손책 · 태사자 · 감녕 · 주태 · 황개 / 원소전 안량 · 문추 · 장합 · 고람 · 국의</td></tr>
+<tr><td><b>마왕</b></td><td>칠성검을 지닌 무장 · 자유 전투 마왕 토벌 클리어 · 제갈량 레벨 60 · 유방 · 항우 둘 다 등용</td><td>칠성검 대신 무술 대회 우승 3회. 제갈량 대신 무제전 순욱, 손견전 주유, 원소전 전풍 레벨 60.</td></tr>
+<tr><td><b>우희</b> (검무희)</td><td>항우가 아군이고 레벨 50 이상 + 자유 전투 외전 해하의 밤 승리</td><td>같음</td></tr>
+</table></div>
+<ul>
+<li>자유 전투 승리 2번마다 항우의 승리 조건에, 자유 전투 책략 격파 2번마다 유방의 조건에 1씩 더 쳐 줍니다.</li>
+<li><b>토인</b>: 다른 이야기에서는 「마왕이 우리 편」이 조건입니다.</li>
+<li><b>황월영</b>: 다른 이야기에서는 무술 대회 우승 5회 + 목인 아군입니다(무장 도감 기준).</li>
+<li>전용 천부 · 병종 · 연계 · 등장 연출은 네 이야기 공통입니다. 우희는 항우와 함께 있으면 「패왕 별희」 연계와 인연 장면이 있습니다.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="story-extra"><i>11</i>이야기 전투의 추가 요소</h2>
+<h3>보너스 목표</h3>
+<p>승리 조건 창 아래 노란 줄입니다. 영걸전은 이야기 전투 62곳과 외전, 다른 이야기는 전투마다 목표 둘(턴 안에 · 무손실 · 지키기 · 격파 수 · 책략 · 전멸)이 있습니다. 보상은 금 · 도구 · 병법서이고, 낙봉파 보너스를 이루면 방통이 살아남는 갈래로 이어집니다. 야간 지도 전투도 있습니다(영걸전 형양 · 소패 야습 · 파군 · 낭중의 밤 등).</p>
+<h3>현상수배</h3>
+<ul>
+<li>이야기 전투마다 현상 1, <b>2회차부터 현상 2</b>. 승리 조건 창에 나오고 대상 왼쪽 위에 ◆ 가 붙습니다. 달성과 실패 순간 한 줄 알림이 뜹니다.</li>
+<li>조건 예: 격파, N턴 안에, 책략으로, 지정 무장으로.</li>
+<li>보상: 금 500 · 1,000 · 2,000 · 3,000 (현상 2 는 1.5배, 회차마다 +10% 최대 3배), 등급별 도구, 대상의 주점 호감 +15 또는 +25. 최고 등급은 호뢰영기 · 하비쇄갑 · 백마은안 · 장판단창 · 이릉화선 · 동작비록 같은 새 보물입니다.</li>
+<li>자유 전투 · 마을 다시 전투에는 없습니다. 기록은 「현상」 탭.</li>
+</ul>
+<h3>삼형제 시점 외전 (영걸전)</h3>
+<figure><img src="img/v01_branch.png" alt="갈림길"><figcaption>갈림길에서 누구의 이야기를 따라갈지 고릅니다.</figcaption></figure>
+<ul>
+<li>분기마다 유비(본편) · 관우 · 장비 중 고릅니다. 외전 전투에도 보너스가 있고 보상은 이어집니다.</li>
+<li><b>관우</b>: 하비 · 허도 · 백마 · 연진 · 오관(형양 밤 전투 포함) · 고성, 장사 · 번성. <b>장비</b>: 망탕산 · 고성, 소패 야습 · 파군, 낭중의 밤.</li>
+<li>외전 ① 을 마치면 새 무장 8명이 술집에 나옵니다. 지나간 전투는 자유 전투 「삼형제」 탭에서 다시 합니다.</li>
+</ul>
+<h3>IF 분기</h3>
+<p>역사의 장면에서 「역사대로 / ★ 역사와 다르게」를 고릅니다. 회차마다 다시 고르고, 장 순서와 엔딩은 같습니다. 조건을 못 채우면 그 자리 대사로 이유를 보여 주고 역사대로 갑니다. 본 결말은 후일담 쪽에 모입니다.</p>
+<div class="tw"><table>
+<tr><th>이야기</th><th>IF</th><th>요지</th></tr>
+<tr><td rowspan="3">영걸전</td><td>여포를 살리다</td><td>하비 백문루. 여포가 합류하고 신뢰가 30 에서 시작합니다(함께 이기면 +10, 여포 퇴각 −15, 미출진 −3). 2장 첫머리까지 <b>50</b> 이 안 되면 떠납니다(광릉 · 서주II 를 함께 이기면 50). 술집에서 먼저 데려온 여포가 있으면 하나로 합쳐 레벨 · 장비 · 도구를 이어받고, 떠난 뒤 주점에서 다시 데려오면 떠날 때의 레벨 · 병종 · 장비 · 도구를 그대로 가져옵니다.</td></tr>
+<tr><td>서서를 붙잡다</td><td>허창 잠입 전투(25턴, 보너스 20턴 안)로 모친을 구하면 서서가 남습니다.</td></tr>
+<tr><td>장송을 구하라</td><td>성도 탈출 전투로 장송이 합류하고 성도 전투에서 적 사기가 떨어집니다.</td></tr>
+<tr><td rowspan="2">무제전</td><td>여포를 살리다</td><td>하비 뒤 여포 · 고순 등용. 관도 직전 신뢰가 <b>50</b> 이 안 되면 둘 다 떠나고, 주점에서 다시 데려오면 떠날 때의 레벨 · 병종 · 장비 · 도구를 이어받습니다.</td></tr>
+<tr><td>관우를 붙잡다</td><td>오관을 막아 관우를 붙잡습니다.</td></tr>
+<tr><td rowspan="3">손견전</td><td>조무를 구하라</td><td>사수관에서 조무를 살립니다.</td></tr>
+<tr><td>능조를 살리다</td><td>감녕의 화살에서 능조를 구합니다.</td></tr>
+<tr><td>동승을 간파하다</td><td>허창 기습의 내막을 간파합니다(손책의 운명이 바뀝니다).</td></tr>
+<tr><td rowspan="2">원소전</td><td>여포를 믿다</td><td>여포를 내치지 않습니다.</td></tr>
+<tr><td>장초를 구하라</td><td>장초를 구합니다.</td></tr>
+</table></div>
+<h3 id="kinship">무장 인연</h3>
+<p>정해진 두 무장이 <b>함께 출진해 이긴 수</b>가 3 · 6 · 10 이 되면 자유 행동 화면에서 장면을 봅니다. 단계 보상은 경험치 +50, 도구(가방이 차면 황금 300), 3단계에서 「인연 연계」(함께 출진하면 공격 · 책략 피해 +10%)입니다. 진행은 기록 「인연」 탭, 회차마다 새로 셉니다. 짝은 이야기마다 다릅니다.</p>
+<div class="tw"><table>
+<tr><th>이야기</th><th>인연 짝</th></tr>
+<tr><td>원소전</td><td>안량 · 문추, 원소 · 전풍, 전풍 · 저수, 원담 · 원상, 장합 · 고람, 원소 · 허유, 심배 · 봉기, 여광 · 여상, 신평 · 신비, 순우경 · 한맹, 안량 · 국의, 원소 · 진림, 항우 · 우희</td></tr>
+<tr><td>손견전</td><td>손견 · 손책, 손책 · 주유, 손견 · 정보, 황개 · 한당, 손책 · 태사자, 주유 · 노숙, 손권 · 주태, 여몽 · 노숙, 장흠 · 주태, 대교 · 소교, 주유 · 황개, 여몽 · 육손, 감녕 · 능통, 태사자 · 감녕, 항우 · 우희</td></tr>
+<tr><td>무제전</td><td>조조 · 하후돈, 조조 · 곽가, 전위 · 허저, 하후돈 · 하후연, 순욱 · 순유, 곽가 · 순욱, 장료 · 이전, 조인 · 조홍, 장합 · 서황, 조비 · 사마의, 조비 · 조식, 우금 · 악진, 여포 · 장료, 항우 · 우희</td></tr>
+</table></div>
+<h3>엔딩 후일담</h3>
+<p>엔딩에서 「후일담을 보시겠습니까?」를 묻습니다. 출전한 무장 최대 20명이 칭호 · 전적 · 결말을 한 장씩 보여 주고, 짝과 집단 장면이 이어진 뒤 주인공 차례입니다. 네 이야기 모두 있고 본 결말은 기록 「후일담」 탭에 모입니다. 외전과 IF 를 이룬 무장은 결말이 달라집니다.</p>
+
+<!-- ============================================================ -->
+<h2 id="modes"><i>12</i>다른 모드</h2>
+<h3 id="mode-free">자유 전투</h3>
+<p>타이틀 「다른 모드 › 자유 전투」. 장별 탭(서장 · 1~4장 · 외전 · 삼형제)에서 전장을 고릅니다. 다른 이야기는 그 이야기의 전투가 나옵니다.</p>
+<ul>
+<li><b>새 부대로 전투</b>: 적 무장(원작 · 무작위), 적 레벨(원작 · 아군과 같게 · 직접), 코스트를 고릅니다. 내 부대는 <b>레벨 50 고정</b>, 등용 가능 무장 중에서 뽑습니다.</li>
+<li><b>저장한 부대로 원정</b>: 세이브 칸의 부대로 싸우고 이기면 보상(경험 · 능력치 · 도구 · 금)이 그 칸에 바로 저장됩니다. 보상은 <b>장마다 3번</b>입니다. 전투 중 저장은 고를 수 없고, 삼형제 전투는 원정이 안 됩니다.</li>
+<li>전장별 승패와 최단 턴이 기록됩니다.</li>
+</ul>
+<h3>외전 전투</h3>
+<div class="tw"><table>
+<tr><th>이야기</th><th>전투</th></tr>
+<tr><td>영걸전</td><td>강동의 세 여걸(손상향 · 대교 · 소교) · 선인의 시험(좌자 · 선자 · 목인 · 토인)</td></tr>
+<tr><td>무제전</td><td>하북의 네 기둥 · 좌자의 환술</td></tr>
+<tr><td>손견전</td><td>익양의 오호장 · 강동의 선인</td></tr>
+<tr><td>원소전</td><td>여남의 세 형제 · 흑산의 선인</td></tr>
+</table></div>
+<h3>해하의 밤</h3>
+<p>자유 전투 외전 칸의 새 부대 전용 전투입니다. 25턴, 항우와 우희가 초나라 노래 속에 포위됩니다. <b>우희가 북쪽 나루에 닿거나 적 전멸로 승리, 우희가 쓰러지면 패배</b>합니다. 밤 지도이고 차례가 지날수록 한군이 몰려옵니다. 이긴 뒤 항우가 레벨 50 이상 아군이면 술집에 우희가 나타납니다.</p>
+<h3>마왕 토벌</h3>
+<p>자유 전투 외전 칸에 있습니다. 두 단계입니다.</p>
+<ol>
+<li><b>성 밖</b>: 주술사 여섯이 성문을 봉인합니다. 주술사가 살아 있으면 목인 · 토인이 되살아나고, 쓰러지면 그 인형도 무너집니다. 모두 쓰러뜨리면 살아남은 장수로 마왕성에 들어갑니다.</li>
+<li><b>마왕성</b>: 주술사를 쓰러뜨리면 그가 지키던 결계문이 열리고, 옥좌로 가는 문은 <b>네 석판에 아군이 한꺼번에 서야</b> 열립니다. 주술사가 하나라도 살아 있으면 마왕이 받는 피해가 절반입니다.</li>
+</ol>
+<p>등급: S = 합계 30턴 · 퇴각 0, A = 40턴 · 퇴각 2 이하, 그 밖 B. 마왕이 이미 아군이면 저장한 부대로 나설 수 없습니다. 다른 이야기에도 그 이야기 병사로 만들어진 판이 있습니다.</p>
+<h3>다시 전투</h3>
+<ul>
+<li>마을 밖 지역 지도의 전장 · 관문 아이콘에서 지난 이야기 전투를 다시 합니다. 네 이야기 모두 됩니다.</li>
+<li>본편 대본대로 진행하며(시작 대화, 증원, 일기토, 보너스), 결과가 남는 횟수는 <b>어느 전투든 합쳐 장마다 3번</b>입니다. 장이 바뀌면 다시 3번입니다.</li>
+<li>보너스 목표는 다시 받을 수 있고, 숨은 보물 · 금 칸은 회차에 한 번, 본편 승리금과 전군 경험치는 다시 주지 않습니다. 가지 않은 갈림길 전투는 나오지 않습니다.</li>
+</ul>
+<figure><img src="img/r05_replay.png" alt="재도전 보상"><figcaption>기록 화면 「재도전 보상」: 이번 장에서 남은 횟수와 다시 싸울 수 있는 전투.</figcaption></figure>
+<h3 id="mode-tower">와룡의 시련</h3>
+<ul>
+<li>여덟 겹 진(천복 · 지재 · 풍양 · 운수 · 용비 · 호익 · 조상 · 사반)을 연속으로 뚫습니다. 아군은 모두 레벨 50, 적 레벨은 진마다 2씩 오릅니다.</li>
+<li>진 사이 병력 · 책략치가 차지 않고 살아남은 부대만 20% 회복합니다. 퇴각한 장수는 다시 못 나갑니다.</li>
+<li>최고 기록에 따라 이야기 도시 메뉴 「와룡의 보상」에서 받습니다.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>제1진</th><th>제2진</th><th>제3진</th><th>제4진</th><th>제5진</th><th>제6진</th><th>제7진</th><th>제8진</th></tr>
+<tr><td>금 2,000</td><td>경험의 씨앗</td><td>무력의 씨앗</td><td>지력의 씨앗</td><td>통솔의 씨앗, 금 5,000</td><td>경험의 씨앗 2</td><td>무력 · 지력 · 통솔의 씨앗</td><td>팔진서</td></tr>
+</table></div>
+<p>제5진을 넘으면 황월영, 제8진을 넘으면 사마휘가 술집 조건을 채웁니다. 다른 이야기의 시련(적벽 · 강동 · 관도)은 기록과 보상이 그 이야기에만 남습니다.</p>
+<h3 id="mode-conquest">정벌</h3>
+<p>이야기 세이브와 무관한 연속 전투입니다. <b>레벨 50 장수 3명으로 출발, 출진 4명, 부대 6명까지.</b> 보물 · 성장 · 각성은 그 판에만 적용되고 도감에도 남지 않습니다.</p>
+<ul>
+<li><b>지도</b>: 3구역 × 10단 갈림길. 칸은 일반 · 정예 · 보스 · 상점 · 쉼터 · ? 여섯 가지이고, 9단이 쉼터, 10단이 보스입니다. 출발 전 지도를 보고 1단 칸을 고릅니다.</li>
+<li><b>? 칸</b>: 들어갈 때 일반전 · 상점 · 보물 상자 · 사건으로 정해집니다. 지도에서 마우스를 올리면 지금 확률이 보입니다. 안 나온 쪽 확률이 점점 오릅니다.</li>
+<li><b>실패와 복귀</b>: 출진 장수가 모두 퇴각하면 끝입니다. 이기면 퇴각한 장수는 병력 1 로 돌아옵니다.</li>
+<li><b>회복</b>: 이긴 뒤 출진해 살아남은 장수 병력 +5% · 책략 +15% (구역 보스 뒤 +20% · +30%).</li>
+<li><b>보상</b>: 일반전 3택1(군령 · 보물 · 합류 · 훈련 · 응급 복구), 정예전은 군령 3택1 추가, 보스는 핵심 3택1 + 대장의 전용 보물.</li>
+<li><b>상점</b>: 회복약(병력 +25%) · 책략환(책략 +40%) · 명의(한 명 전부) · 보물 2 · 군령 · 군령 강화 · 장수 영입 · 훈련 · 군령 제거. <b>쉼터</b>: 부대 휴식(병력 +40% · 책략 +50%) · 한 명 치료 · 군령 강화 중 하나.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>계열</th><th>군령 (보유 8개, 강화 1회)</th></tr>
+<tr><td>기병</td><td><b>기병 돌격</b> 3칸 이상 움직여 공격하면 피해 +15/22%. <b>추격 명령</b> 적을 쓰러뜨리면 이번 턴 받는 피해 −15/22%. <b>전열 교란</b> 움직인 뒤 공격한 적은 이번 턴 피해 +8/12%</td></tr>
+<tr><td>방어</td><td><b>철벽 진형</b> 움직이지 않으면 받는 피해 −12/18%. <b>방패 연대</b> 상하좌우 아군이 있으면 −6/9%. <b>반격 준비</b> 공격하지 않은 무장의 다음 반격 +20/30%</td></tr>
+<tr><td>책략</td><td><b>화공 연계</b> 화계 맞은 적에게 다음 공격 +15/22%. <b>군사 보좌</b> 턴마다 첫 책략 소비 −20/30%. <b>허실 간파</b> 혼란 · 약화된 적에게 +8/12%</td></tr>
+<tr><td>공용</td><td><b>전장 구호</b> 쓰러뜨리면 가장 약한 아군 +5/8% (전투당 2번). <b>전리품 징발</b> 군자금 +20/30%, 쉼터 · 상점 회복 −10%p. <b>결사 항전</b> 병력 35% 이하 무장의 공격 +18/26%</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>보스 유형</th><th>기믹</th></tr>
+<tr><td>돌격형</td><td>3 · 6 · 9턴에 대장이 움직이고 대장과 주변 2칸 적의 피해 +20%</td></tr>
+<tr><td>수비형</td><td>대장 주변 3칸에 다른 적이 있으면 대장이 받는 피해 −30%</td></tr>
+<tr><td>책략형</td><td>3 · 6 · 9턴에 아군이 모인 3×3 을 붉게 예고, 다음 턴 그 안의 병력 −20%</td></tr>
+<tr><td>혼합형 (3구역)</td><td>병력 50% 까지 수비형, 그 아래로는 돌격형</td></tr>
+</table></div>
+<p><b>공적</b> = 10 × 일반 + 30 × 정예 + 60 × 보스 + 완주 150, 어려움 단계마다 ×0.2 더. 누적 해금은 100 시작 동료 후보 6명 · 250 보상 다시 뽑기 · 500 새 사건 4종 · 800 시작 보물 고르기 · 1200 어려움 1단계 · 1600 숨은 무장 보스(구역 3) · 2000 어려움 2 · 3단계입니다.</p>
+<h3 id="mode-puzzle">고사 재현 퍼즐</h3>
+<p>이야기마다 8개, 정해진 규칙을 풀어 깨고 별 셋을 모읍니다. 시작 설명의 규칙을 잘 읽으세요. 실마리도 볼 수 있습니다. 세이브와 무관합니다.</p>
+<div class="tw"><table>
+<tr><th>이야기</th><th>퍼즐</th></tr>
+<tr><td>영걸전</td><td>장판교의 장비 · 단기구주 · 박망파 화공 · 공성계 · 정군산의 황충 · 낙봉파 · 호뢰관 삼영전 · 화용도</td></tr>
+<tr><td>무제전</td><td>완성의 밤 · 오소 기습 · 백마의 관우 · 복양 탈출 · 하비 수공 · 관도 벽력거 · 동관 할수기포 · 장판 추격</td></tr>
+<tr><td>손견전</td><td>붉은 두건 · 적벽의 불배 · 신정산 일기토 · 옥새의 우물 · 현산의 매복 · 감녕 백기 야습 · 소요진 도약 · 이릉 연영 화공</td></tr>
+<tr><td>원소전</td><td>계교의 강노 · 역경의 땅굴 · 오소 사수 · 기주 양도 · 상산의 여포 · 백마 · 관도 토산 · 업성의 내통자</td></tr>
+</table></div>
+<h3 id="mode-foe">적 진영 외전</h3>
+<p>본편의 적이 되어 세 전투씩 연달아 싸웁니다. <b>본편에서 그 막의 마지막 전투를 이기면 열립니다.</b> 이야기 세이브와 무관합니다.</p>
+<div class="tw"><table>
+<tr><th>이야기</th><th>막</th></tr>
+<tr><td>영걸전</td><td>조조 · 유비를 쫓아라(소패 · 여남 · 박망파) / 손권 · 강동의 바람(공안 · 서릉 · 이릉) / 위 · 마지막 방벽(진창 · 장안 · 업II)</td></tr>
+<tr><td>무제전</td><td>여포 · 비장의 길 / 원소 · 하북의 패자 / 손권 · 적벽의 불길</td></tr>
+<tr><td>손견전</td><td>동탁 · 낙양의 불길 / 조조 · 강동을 막아라 / 유비 · 촉한의 의지</td></tr>
+<tr><td>원소전</td><td>공손찬 · 백마의종 / 조조 · 관도의 결전 / 손권 · 강동의 수호</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="cycle"><i>13</i>회차 · 난이도 · 시련</h2>
+<h3>회차</h3>
+<p>최종전을 마치고 엔딩이 끝나면 다음 회차를 묻습니다. 아니요면 그 저장을 나중에 불러와 이어가거나 타이틀 「새 게임+」로 시작합니다. 회차는 끝이 없습니다.</p>
+<div class="tw"><table>
+<tr><th>물려받기 (계승 창에서 하나씩 켜고 끔)</th><th>조건</th></tr>
+<tr><td>능력치와 경험 / 특기와 천부 / 술집 무장 / 무기 특기</td><td>늘 고를 수 있음</td></tr>
+<tr><td>도구 장비 (전용 보물의 ★ 각성 포함)</td><td>그 회차 최저 난이도 도전 3 이상</td></tr>
+<tr><td>금 절반</td><td>그 회차 최저 난이도 도전 5 이상</td></tr>
+</table></div>
+<p>레벨, 병종, 합류 상태, 이벤트 진행은 물려받지 않습니다. 레벨 1 부터 시작하지만 능력치는 완성된 부대가 됩니다. 숨은 도구는 다시 주울 수 있습니다. 지난 회차에 키운 무장이 다음 회차에 처음엔 적으로 나오면, 적일 때는 원래 능력치와 특기로 싸우고 우리 편이 되면 키운 값을 돌려받습니다.</p>
+<div class="tw"><table>
+<tr><th>회차</th><th>1</th><th>2</th><th>3</th><th>5</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16 이후</th></tr>
+<tr><td>능력치 상한</td><td>100</td><td>105</td><td>110</td><td>120</td><td>145</td><td>150</td><td>160</td><td>170</td><td>180</td><td>190</td><td>200</td></tr>
+</table></div>
+<p>1~10회차는 회차마다 +5 입니다. 회차가 오르면 위 · 오 주요 장수가 진짜 보물을 듭니다(2회차 하나, 3회차부터 둘).</p>
+<h3>이야기끼리 회차 이어받기</h3>
+<ul>
+<li>다른 이야기를 끝까지 깬 기록이 있으면 「새 게임+」에서 어느 기록을 이어받을지 고릅니다. 예: 영걸전 20회차를 깼으면 무제전을 21회차로 시작합니다.</li>
+<li>능력치 · 특기 · 천부는 두 이야기에 모두 있는 무장만 이어받습니다. 술집 무장과 신무장, 도구, 금은 위 표의 조건 그대로입니다. 한쪽에서 이야기 무장이고 다른 쪽에서 술집 무장이면 키운 값을 옮깁니다.</li>
+<li>고른 기록은 읽기만 하므로 원래 이야기에서도 계속 쓸 수 있습니다. 상대 무장은 원래 능력치와 특기로 싸웁니다.</li>
+<li>무장 도감에 해금된 무장은 다음 회차부터 어느 이야기로 시작해도 한 번 함께한 무장으로 칩니다. 숨은 무장은 빼고 셉니다.</li>
+</ul>
+<h3 id="difficulty">도전 난이도</h3>
+<p>도전 1~10 은 1회차부터 고릅니다. 표의 규칙은 그 단계부터 계속 붙습니다.</p>
+<div class="tw"><table>
+<tr><th>도전</th><th>적 병력</th><th>적이 주는 피해</th><th>적 레벨</th><th>승리 보상</th><th>새로 붙는 규칙</th></tr>
+<tr><td>1</td><td>110%</td><td>+5%</td><td>+1</td><td>+10%</td><td>—</td></tr>
+<tr><td>2</td><td>120%</td><td>+10%</td><td>+2</td><td>+20%</td><td>적 병종 조기 승급 (한 단계 위)</td></tr>
+<tr><td>3</td><td>130%</td><td>+15%</td><td>+3</td><td>+30%</td><td>—</td></tr>
+<tr><td>4</td><td>140%</td><td>+20%</td><td>+4</td><td>+45%</td><td>적 총대장 강화 (병력 ×1.5, 무력 · 지력 · 통솔 +10)</td></tr>
+<tr><td>5</td><td>150%</td><td>+25%</td><td>+5</td><td>+60%</td><td>적장 전용 보물 (이름난 적장 모두)</td></tr>
+<tr><td>6</td><td>165%</td><td>+30%</td><td>+6</td><td>+80%</td><td>적 회복 (적 차례마다 병력 5%)</td></tr>
+<tr><td>7</td><td>180%</td><td>+35%</td><td>+7</td><td>+100%</td><td>—</td></tr>
+<tr><td>8</td><td>200%</td><td>+40%</td><td>+8</td><td>+125%</td><td>적 책략 강화 (피해 +25%, 지력 +10)</td></tr>
+<tr><td>9</td><td>220%</td><td>+45%</td><td>+9</td><td>+150%</td><td>적장 각성 장비 (전용 보물 ★)</td></tr>
+<tr><td>10</td><td>250%</td><td>+50%</td><td>+10</td><td>+200%</td><td>적 반격 강화 (+25%), 적 무장 전원 보물 1개</td></tr>
+</table></div>
+<p>승리 보상은 살아남은 부대마다 받는 금과 능력치 경험입니다.</p>
+<h3>21회차부터 시련 · 축복</h3>
+<div class="pair">
+<figure><img src="img/n01_trial.png" alt="시련"><figcaption>시련 카드.</figcaption></figure>
+<figure><img src="img/n02_boon.png" alt="축복"><figcaption>축복 카드.</figcaption></figure>
+</div>
+<p>21회차부터 회차를 시작할 때 고릅니다. 합계(시련 − 축복)와 전투 합계(경제 항목 제외)가 둘 다 <b>요구 코스트 2 × (회차 − 20), 최대 60</b> 이상이어야 결정됩니다. 회차 중에 못 바꾸고, 「자동 고르기」도 있습니다. 네 이야기 모두 있습니다. 지금 고른 것은 기록 「시련」 탭과 전투 기능 메뉴 「시련 · 축복」에서 봅니다.</p>
+<div class="tw"><table>
+<tr><th>시련</th><th>단계</th><th>코스트 +</th></tr>
+<tr><td>적 병력</td><td>+10~50%</td><td>1 · 2 · 3 · 5 · 7</td></tr>
+<tr><td>적 레벨</td><td>+2 · 4 · 6 · 8 · 10</td><td>1 · 2 · 3 · 5 · 7</td></tr>
+<tr><td>적이 주는 피해</td><td>+10~50%</td><td>2 · 3 · 5 · 7 · 9</td></tr>
+<tr><td>적이 받는 피해</td><td>−10 · 20 · 30%</td><td>2 · 4 · 6</td></tr>
+<tr><td>적 증원</td><td>1 · 2 · 3부대</td><td>3 · 5 · 8</td></tr>
+<tr><td>적 총대장 병력</td><td>×1.5 · 2 · 2.5 · 3</td><td>1 · 2 · 4 · 6</td></tr>
+<tr><td>적 이동력 +1 / 적 선공 / 적 총공격 / 복병 출현</td><td>켬</td><td>3 / 2 / 1 / 1</td></tr>
+<tr><td>아군 출진</td><td>−1 · 2 · 3 자리</td><td>3 · 5 · 8</td></tr>
+<tr><td>아군 회복</td><td>−20 · 40 · 60 · 80%</td><td>1 · 2 · 3 · 5</td></tr>
+<tr><td>아군 책략치</td><td>−20 · 35 · 45 · 50%</td><td>1 · 2 · 3 · 5</td></tr>
+<tr><td>경험치 (경제)</td><td>−20 · 40 · 60%</td><td>2 · 3 · 5</td></tr>
+<tr><td>전투 금 (경제)</td><td>−20~80%</td><td>1 · 2 · 3 · 4</td></tr>
+<tr><td>상점 가격 (경제)</td><td>+25 · 50 · 100%</td><td>1 · 2 · 3</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>축복</th><th>단계</th><th>코스트 −</th></tr>
+<tr><td>아군 병력 / 아군 공격</td><td>+10~50%</td><td>2 · 4 · 6 · 9 · 12</td></tr>
+<tr><td>아군 방어</td><td>받는 피해 −5~25%</td><td>2 · 3 · 5 · 7 · 9</td></tr>
+<tr><td>적 레벨</td><td>−1~5</td><td>2 · 4 · 6 · 8 · 10</td></tr>
+<tr><td>아군 책략치</td><td>+20~100%</td><td>1 · 2 · 3 · 4 · 6</td></tr>
+<tr><td>아군 회복</td><td>+20~100%</td><td>1 · 2 · 3 · 4 · 5</td></tr>
+<tr><td>경험치 (경제)</td><td>+20~100%</td><td>1 · 2 · 3 · 5 · 7</td></tr>
+<tr><td>전투 금 / 상점 할인 (경제)</td><td>+20~100% / −10~50%</td><td>1 · 2 · 3 · 4 · 5</td></tr>
+</table></div>
+<ul>
+<li>서로 반대인 시련과 축복은 하나만 고릅니다. 시련의 적 병력 · 피해는 도전 난이도와 더해집니다.</li>
+<li><b>최소 난이도</b>: 21~30회차 도전 5, 31~40 도전 6, 41~50 도전 7, 51~60 도전 8, 61~70 도전 9, 71회차부터 도전 10.</li>
+<li><b>난이도 고정</b>: 도전 6 · 7 · 8 · 9 이상, 10 을 고르면 시련 코스트를 받습니다(기준 값 3 · 6 · 9 · 12 · 16 에서 그 회차 최소 난이도의 기준 값을 뺌). 시작 난이도가 그 회차의 바닥이 됩니다.</li>
+<li>마친 회차의 합계가 최고 시련으로 기록됩니다.</li>
+</ul>
+<h3>역천개명과 회차</h3>
+<p><a href="#growth">역천개명</a>의 등급 제한은 회차와 지난 회차 최저 난이도로 느슨해집니다. 창을 열면 「이번 회차 등급 제한 완화 +N」으로 알려 줍니다.</p>
+
+<!-- ============================================================ -->
+<h2 id="record"><i>14</i>도감과 기록</h2>
+<p>도시 기능 메뉴 「기록」과 타이틀 「도감」(무장 도감 · 보물 도감)에서 봅니다. 기록 화면의 탭은 도감과 기록 두 묶음이고, 전환 단추로 바꿉니다.</p>
+<div class="tw"><table>
+<tr><th>탭</th><th>내용</th></tr>
+<tr><td>무장 도감</td><td>이야기별 등용 가능 무장. 마우스를 올리면 【출현 조건】 · 【연고】 · 전적(출전 · 격파 · 준 피해 · MVP). 숨은 무장은 해금 전까지 이름과 얼굴이 ？ 입니다.</td></tr>
+<tr><td>병종 도감</td><td>공 · 방 · 이동 · 병력 · 공격 범위 · 상성 · 익히는 책략.</td></tr>
+<tr><td>보물 도감</td><td>모든 보물과 ★. 아군 · 적장 두 갈래. 우리 편이 가졌거나 적이 든 것을 보면 그림이 열립니다. 회차와 세이브를 넘어 쌓입니다.</td></tr>
+<tr><td>진형 도감</td><td>12진형 표, 효과와 병법서 얻는 곳.</td></tr>
+<tr><td>특산품 도감</td><td>장 · 마을별 특산품과 값.</td></tr>
+<tr><td>재도전 보상</td><td>다시 전투 남은 횟수.</td></tr>
+<tr><td>무장 각성</td><td>각성 수치 표. 해금 전에는 조건만 나옵니다.</td></tr>
+<tr><td>인연 · 현상 · 시련 · 후일담</td><td>각 시스템의 진행.</td></tr>
+</table></div>
+<p><b>수집 보너스</b>: 무장 도감을 10% 채울 때마다 전투 경험치가 1%, 보물 도감(원본과 ★ 합계)을 10% 채울 때마다 전투에서 얻는 금이 1% 늘어납니다. 각각 최대 10% 이고, 지금 값은 도감 왼쪽 아래에 나옵니다. 자유 전투와 정벌에는 붙지 않습니다.</p>
+<div class="pair">
+<figure><img src="img/r02_bz.png" alt="병종 도감"><figcaption>병종 도감.</figcaption></figure>
+<figure><img src="img/r03_form.png" alt="진형 도감"><figcaption>진형 도감.</figcaption></figure>
+</div>
+<figure><img src="img/r04_special.png" alt="특산품 도감"><figcaption>특산품 도감. 초록은 진형 병법서입니다.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="manage"><i>15</i>장수 관리</h2>
+<p>타이틀 「장수 관리」. 신무장과 장수편집은 <b>이야기마다 따로</b> 저장합니다. 그림 사본은 세이브 폴더에도 남아, 판을 바꾸거나 저장 파일을 옮겨도 시작할 때 다시 넣습니다.</p>
+<h3>신무장 등록</h3>
+<figure><img src="img/n01_list.png" alt="신무장 목록"><figcaption>신무장 목록. 최대 20명입니다.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>이름</td><td>한글 7글자까지. PC 키보드, 휴대폰 자판.</td></tr>
+<tr><td>성별 · 병종</td><td>병종 21가지. 술집에 나올 때 레벨대로 승급하는 병종도 있습니다.</td></tr>
+<tr><td>무력 · 지력 · 통솔</td><td>합계 <b>300</b>, 하나 <b>100</b>까지.</td></tr>
+<tr><td>천부 · 특기 1~6</td><td>역천개명의 별 합계 <b>24</b>까지.</td></tr>
+<tr><td>연고</td><td>지도에서 마을 하나. 연고와 이웃 지역 주점에 나옵니다.</td></tr>
+<tr><td>고용</td><td>코스트와 비용은 능력에 따라 자동 계산, 호감 대화 없이 금으로.</td></tr>
+<tr><td>그림</td><td>얼굴(64×80 으로 맞춤) · 전투 조형 MOV/SPC/ATK · 평상 조형 전면/후면. BMP · PNG · JPG · GIF 를 게임 안에서 바로 넣고, 초기화도 됩니다. newgen 폴더에 BMP 를 넣어도 됩니다(자세한 규격은 newgen\안내.txt).</td></tr>
+</table></div>
+<div class="pair">
+<figure><img src="img/n04_class.png" alt="병종 고르기"><figcaption>병종 고르기.</figcaption></figure>
+<figure><img src="img/n05_town.png" alt="연고 고르기"><figcaption>연고 고르기.</figcaption></figure>
+</div>
+<h3>장수편집</h3>
+<figure><img src="img/g01_list.png" alt="장수편집 목록"><figcaption>장수 목록. 쪽 넘기기 · 이름 찾기 · 바꾼 장수만.</figcaption></figure>
+<ul>
+<li>기존 장수의 <b>얼굴 · 전투 조형 · 평상 조형</b>을 바꿉니다. 모든 세이브에 적용됩니다.</li>
+<li><b>무력 · 지력 · 통솔</b>도 하나 100 · 합계 300 안에서 바꿉니다. 「능력 초기화」로 되돌리고, 씨앗으로 오른 몫은 저장 뒤에도 남습니다.</li>
+<li>전투 조형을 바꾼 장수는 내가 넣은 그림이 우선합니다.</li>
+<li>이야기에서 같은 사람이 칸 둘로 나뉜 무장(무제전 관우, 손견전 관우 · 손권 · 주태)은 목록에 한 명만 나오고, 능력치를 바꾸면 두 칸에 같이 들어갑니다.</li>
+<li>이름만 같은 동명이인은 따로 나옵니다. 우금(두 사람)이 그렇고, 손견전 마충은 촉 장수와 오나라 장수(파란 두건)로 구분됩니다.</li>
+<li>이야기에 나오지 않는 칸은 목록에 없습니다.</li>
+</ul>
+<h3>병종별 전투 조형</h3>
+<figure><img src="img/g03_grid.png" alt="병종별 조형"><figcaption>병종별 격자. 칸을 누르면 그 병종 그림만 바꿉니다. 금색이 바꾼 그림, 흰 이름이 지금 병종, 「공통」은 그림이 없는 모든 병종에 씁니다. 신무장도 같습니다.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="phone"><i>16</i>휴대폰판 차이</h2>
+<div class="note">Android 5.0 이상에서 설치할 수 있고, 32비트 구형 태블릿도 지원합니다. 설치 파일 약 800MB에 첫 실행 때 게임 자료를 약 800MB 더 풀어 놓으므로 <b>저장 공간이 1.7GB 이상</b> 필요합니다. 첫 실행은 자료를 푸는 동안 오래 걸릴 수 있습니다.</div>
+<div class="tw"><table>
+<tr><th>항목</th><th>동작</th></tr>
+<tr><td>지도 움직이기</td><td>지도를 누른 채 끌면 손가락을 따라 움직입니다. 손가락과 S펜은 가장자리 스크롤이 없습니다. 마우스를 연결하면 포인터를 지도 끝에 잠깐 올려 두거나 누르고 있을 때 움직입니다. 미니맵도 눌러 끌 수 있습니다.</td></tr>
+<tr><td>대상 고르기</td><td>첫 번째 누름은 겨냥, 두 번째 누름이 결정입니다.</td></tr>
+<tr><td>부대 정보</td><td>마지막으로 누른 부대의 작은 창이 고정되고, 길게 누르면 자세히 봅니다.</td></tr>
+<tr><td>대사</td><td>누르고 있으면 빨리 넘어갑니다. 적 차례는 눌러서 건너뜁니다.</td></tr>
+<tr><td>이름 입력 · 그림 넣기</td><td>휴대폰 자판과 파일 선택기를 씁니다.</td></tr>
+<tr><td>S펜</td><td>펜 끝이 왼쪽 클릭, 옆 단추를 누른 채가 오른쪽 클릭, 띄워 움직이면 마우스 이동입니다.</td></tr>
+<tr><td>내비 바</td><td>기능 설정 「내비 바」에서 숨김 · 표시.</td></tr>
+<tr><td>저장 파일 옮기기</td><td>zip 내보내기와 가져오기. PC 저장과 서로 오갑니다.</td></tr>
+<tr><td>틀 모드 창</td><td>글자가 작아지지 않도록 지도 크기와 상관없이 원래 틀 크기(12×10칸)로 나옵니다. 넓게 모드는 PC와 같이 지도에 맞춰 넓어집니다.</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="faq"><i>17</i>자주 묻는 질문</h2>
+<h3>실행하자마자 파일이 사라집니다.</h3>
+<p>백신 오탐입니다. <a href="#start">1절</a>대로 게임 폴더를 예외로 넣고 다시 푸세요.</p>
+<h3>세이브가 저장되지 않습니다.</h3>
+<p>C:\Program Files 처럼 쓰기가 막힌 폴더일 수 있습니다. 다른 폴더로 옮겨 실행하세요.</p>
+<h3>새 판으로 넘어가면 기록이 이어지나요?</h3>
+<p>data\save 와 ko_settings.lua 를 옮기면 됩니다. 도감 · 무술 대회 · 자유 전투 · 시련 기록과 신무장 등록부는 세이브 폴더에도 사본이 있어 함께 옮겨집니다.</p>
+<h3>창이 너무 큽니다. 또는 칸이 너무 적게 보입니다.</h3>
+<p>틀 화면은 지도 세로 칸에 맞춰 크기가 정해집니다. 배율을 끄면 더 많은 칸이 보이고, 넓게로 바꾸면 창 크기가 일정한 채 지도가 넓게 보입니다.</p>
+<h3>턴을 되돌릴 수 있나요?</h3>
+<p>한 턴씩은 안 됩니다. 「이 전투 처음부터」로 전투 첫 턴으로 돌아가거나 전투 중 저장을 쓰세요.</p>
+<h3>숨은 무장이 안 나옵니다.</h3>
+<p>무장 도감에서 그 칸에 마우스를 올리거나, 네 조건 무장은 조건 표를 확인하세요. 조건은 이야기마다 다릅니다(<a href="#hire">10절</a>).</p>
+<h3>무장 각성 메뉴가 없습니다.</h3>
+<p>그 이야기를 도전 3 이상으로 끝까지 깨야 나옵니다. 끝까지 보통 모드로 깨면 열리지 않습니다.</p>
+<h3>레벨이 뒤처진 무장을 쓰고 싶습니다.</h3>
+<p>무장 메뉴 「연무장」으로 올리세요. 금을 쓰기 싫다면 기능 설정 「경험치」를 올리거나 「적 레벨」을 원작으로 둡니다.</p>
+<h3>보물을 빼앗을 수 있나요?</h3>
+<p>적은 쓰러져도 보물을 떨구지 않습니다. 그 무장을 등용하면 자기 전용 보물을 가져옵니다.</p>
+<h3>기능 설정의 항목이 전투 중에 다릅니다.</h3>
+<p>확장 줄은 메인 화면에서만, 이동 가속 · 책략 연출 · 전투 대사는 전투 중에만, 모드 · 코스트는 도시 화면에서만 나옵니다.</p>
+<h3>업적이나 군주 선택은 어디에 있나요?</h3>
+<p>이 판에는 없습니다. 이야기 고르기가 그 역할을 합니다.</p>
+</main>
+</body>
+</html>

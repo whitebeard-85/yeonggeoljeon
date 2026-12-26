@@ -1,21 +1,11 @@
-/* 실제 배포 링크, 확정된 버전 상태 및 안내문을 이곳에서 관리합니다. */
-window.RELEASES = [
-  {
-    version: "6.0",
-    title: "유광판 6.0",
-    description: "6.0 프로젝트의 배포 정보와 변경사항은 확정된 공식 안내에 따라 갱신됩니다.",
-    status: "배포 정보 확인 중",
-    url: "",
-    notes: "공식 배포 링크 및 상세 변경사항 미등록",
-    sha256: ""
-  },
-  {
-    version: "5.x",
-    title: "유광판 5.x",
-    description: "5.0 계열과 5.1 플레이 영상의 기반이 된 버전입니다.",
-    status: "배포 정보 확인 중",
-    url: "",
-    notes: "공식 배포 링크 및 상세 변경사항 미등록",
-    sha256: ""
-  }
-];
+/* GitHub 에 물어보지 못할 때(오프라인, 조회 한도 초과) 쓰는 최신 판 정보.
+   평소에는 app.js 가 이 저장소의 Releases 에서 최신 판을 읽어 오므로, 새 판을 올릴 때마다 고치지 않아도 됩니다. */
+window.FALLBACK_RELEASES = [{
+  tag_name: "v1.0.72",
+  published_at: "2026-12-26T11:45:37Z",
+  assets: [
+    { name: "sanguo-gunungrok-1.0.72-windows.zip", size: 782395978, digest: "sha256:973f077bf6e324b8b4731681958bb1a5f937c9b2be4a7b4dbd4365cb23e9dc91" },
+    { name: "sanguo-gunungrok-1.0.72-android.apk", size: 845943967, digest: "sha256:fd7f27ab75fe21453d3837fcf2a40b6acce6bdd638b983ada03021b6c9d1eb95" }
+  ],
+  body: "## 바뀐 점\n\n- 제갈량의 무장 각성 특기를 「심모」에서 「지리」로 바꿨습니다. 학우선★ 의 각성 특기도 「심모」라 둘 다 각성하면 하나가 헛되던 것을 고친 것입니다.\n- 이제 각성한 제갈량은 지형을 가리지 않고 책략을 쓸 수 있고, 학우선★ 을 들면 「심모」도 함께 켜집니다. 비가 올 때 화계를 쓸 수 없는 것은 그대로입니다.\n- 이미 각성한 제갈량이 있는 세이브에도 바로 적용됩니다.\n"
+}];

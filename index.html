@@ -3,98 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101613">
-<meta name="description" content="삼국지 영걸전 복각 유광판 프로젝트의 공식 홈페이지. 프로젝트 소개, 버전 및 설치 안내를 확인하세요.">
-<title>삼국지 영걸전 복각 유광판 | 공식 홈페이지</title>
-<link rel="stylesheet" href="./style.css">
-<link rel="icon" href="./assets/hero.png" type="image/png">
-<script src="./releases.js" defer></script>
-<script src="./app.js" defer></script>
+<title>삼국지 군웅록 · 영걸전 복각 유광판</title>
+<meta name="description" content="유비, 조조, 손견, 원소. 네 영웅의 이야기를 한 게임에서 고르는 삼국지 영걸전 복각 유광판. PC와 안드로이드에서 무료로 즐기세요.">
+<meta name="theme-color" content="#1b0f0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="삼국지 군웅록 · 영걸전 복각 유광판">
+<meta property="og:description" content="네 영웅의 이야기를 한 게임에서. PC · 안드로이드">
+<meta property="og:url" content="https://whitebeard-85.github.io/yeonggeoljeon/">
+<meta property="og:image" content="https://whitebeard-85.github.io/yeonggeoljeon/assets/og.jpg">
+<link rel="icon" href="assets/seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="header">
-  <div class="nav-wrap">
-    <a class="brand" href="#top" aria-label="유광판 홈"><span class="seal" aria-hidden="true">英</span><span>영걸전 <small>복각 유광판</small></span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-    <nav id="navigation" aria-label="주 메뉴">
-      <a href="#about">유광판 소개</a><a href="#features">주요 특징</a><a href="#media">플레이 영상</a><a href="#updates">버전 정보</a><a href="#resources">자료실</a><a href="#guide">설치 안내</a>
-      <a class="nav-download" href="#download">다운로드 <span aria-hidden="true">↓</span></a>
-    </nav>
-  </div>
+<header>
+  <a class="brand" href="#top"><img src="assets/seal.png" alt="" width="40" height="40">군웅록</a>
+  <nav aria-label="주 메뉴">
+    <a href="#stories">네 이야기</a><a href="#play">놀거리</a><a href="#news">새 소식</a><a href="#install">설치</a><a href="guide/">가이드</a>
+  </nav>
+  <a class="get" href="#download">내려받기</a>
 </header>
+
 <main id="main">
-  <section class="hero" id="top">
-    <div class="hero-art" role="img" aria-label="삼국시대의 산맥과 강, 성곽을 그린 창작 콘셉트 아트"></div>
-    <div class="hero-content wrap">
-      <div class="eyebrow"><span></span>삼국지 영걸전 팬 프로젝트</div>
-      <p class="hero-overline">다시 만나는 영웅들의 시대</p>
-      <h1>삼국지 영걸전<br><em>복각 유광판</em></h1>
-      <p class="hero-description">고전 전략 RPG의 추억을 새로운 시선으로.<br>한글화와 사용자 편의, 새로운 도전을 더한 팬 패치 프로젝트입니다.</p>
-      <div class="hero-actions"><a class="button primary" href="#download">버전 및 다운로드 <span aria-hidden="true">↓</span></a><a class="button ghost" href="#about">프로젝트 소개 <span aria-hidden="true">→</span></a></div>
+<section class="hero" id="top">
+  <div class="screen" aria-hidden="true">
+    <i style="background-image:url(assets/panel-yeonggeol.webp)"></i><i style="background-image:url(assets/panel-wuje.webp)"></i><i style="background-image:url(assets/panel-sunjian.webp)"></i><i style="background-image:url(assets/panel-yuanshao.webp)"></i>
+  </div>
+  <div class="plaque">
+    <p>삼국지 영걸전 복각 유광판</p>
+    <h1>삼국지 군웅록</h1>
+    <p>유비, 조조, 손견, 원소.<br>네 영웅의 이야기를 한 게임에서 고릅니다.</p>
+    <div class="buttons">
+      <a class="btn" data-dl="windows" href="https://github.com/whitebeard-85/yeonggeoljeon/releases/latest">PC판 내려받기</a>
+      <a class="btn line" data-dl="android" href="https://github.com/whitebeard-85/yeonggeoljeon/releases/latest">안드로이드판</a>
     </div>
-    <div class="hero-bottom wrap"><span>PROJECT BY <strong>장료장군</strong></span><a href="#about" class="explore">아래로 이동 <span aria-hidden="true">↓</span></a><span>콘셉트 이미지</span></div>
-  </section>
-  <section id="about" class="section about wrap">
-    <div><p class="kicker">프로젝트 소개</p><h2>익숙한 전장,<br><em>새로운 도전.</em></h2></div>
-    <div class="about-copy"><p>복각 유광판은 삼국지 영걸전 복각판을 기반으로 장료장군이 한글화와 추가 기능을 정리해 온 커뮤니티 팬 프로젝트입니다.</p><p>장수들의 개성과 전술적 선택, 고전의 흐름을 즐기는 플레이어들을 위한 공간입니다. 이곳에서 버전별 안내와 플레이 영상을 한눈에 확인할 수 있습니다.</p><div class="signature"><span class="seal small">遼</span><span>장료장군<small>유광판 프로젝트 운영</small></span></div></div>
-  </section>
-  <section id="features" class="section features">
-    <div class="wrap">
-      <div class="section-head"><div><p class="kicker">주요 특징</p><h2>전략의 재미를 더하다.</h2></div><p>버전에 따라 지원 기능이 달라질 수 있습니다.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon text-icon" aria-hidden="true">文</div><h3>한글화</h3><p>한국어로 즐기는 삼국지의 이야기와 전투. 플레이 흐름에 맞춰 개선해 온 번역과 안내.</p></article>
-        <article class="feature-card"><div class="feature-icon text-icon" aria-hidden="true">策</div><h3>전술과 장수</h3><p>장수별 특기와 전술적 선택을 살펴보며 매 전투에서 새로운 전략을 고민하는 재미.</p></article>
-        <article class="feature-card"><div class="feature-icon text-icon" aria-hidden="true">陣</div><h3>추가 도전 요소</h3><p>유광판만의 추가 기능과 정벌 모드 등 다양한 도전 요소를 버전별로 소개합니다.</p></article>
-      </div>
+    <small data-ver></small>
+  </div>
+</section>
+
+<section class="paper" id="stories">
+  <div class="wrap">
+    <h2>같은 난세, 네 개의 시선</h2>
+    <p class="lead">이야기마다 지도와 대본, 등장 무장이 다릅니다. 회차는 다른 이야기의 클리어 기록에서 이어 갈 수 있습니다.</p>
+    <div class="stories">
+      <article><img src="assets/story-yeonggeol.webp" alt="복사꽃이 핀 산천을 그린 영걸전 그림" width="1200" height="750"><div class="who"><img src="assets/face-yeonggeol.png" alt="" width="64" height="80"><div><h3>유비</h3><p>관우와 장비의 시점으로 갈라지는 외전, 역사를 바꾸는 IF 분기 셋, 전투 62곳의 보너스 목표가 있습니다.</p></div></div></article>
+      <article><img src="assets/story-wuje.webp" alt="청동 솥과 조조군 깃발을 그린 무제전 그림" width="1200" height="750"><div class="who"><img src="assets/face-wuje.png" alt="" width="64" height="80"><div><h3>조조</h3><p>여포와 관우의 IF 둘, 외전 ‘하북의 네 기둥’과 ‘좌자의 환술’, 적벽의 시련이 있습니다.</p></div></div></article>
+      <article><img src="assets/story-sunjian.webp" alt="강가의 성채와 돛배를 그린 손견전 그림" width="1200" height="750" loading="lazy"><div class="who"><img src="assets/face-sunjian.png" alt="" width="64" height="80"><div><h3>손견</h3><p>조무, 능조, 손책의 IF 셋, 외전 ‘익양의 오호장’과 ‘강동의 선인’, 강동의 시련이 있습니다.</p></div></div></article>
+      <article><img src="assets/story-yuanshao.webp" alt="노을 진 벌판의 원소군을 그린 원소전 그림" width="1200" height="750" loading="lazy"><div class="who"><img src="assets/face-yuanshao.png" alt="" width="64" height="80"><div><h3>원소</h3><p>여포와 장초의 IF 둘, 외전 ‘여남의 세 형제’와 ‘흑산의 선인’, 관도의 시련이 있습니다.</p></div></div></article>
     </div>
-  </section>
-  <section id="media" class="section wrap media">
-    <div class="section-head"><div><p class="kicker">플레이 영상</p><h2>전장을 직접 살펴보세요.</h2></div></div>
-    <div class="video-panel">
-      <div class="video-art"><div class="video-label"><span class="play" aria-hidden="true">▶</span><span>유광판 플레이 실황</span></div></div>
-      <div class="video-info"><p class="kicker">커뮤니티 영상</p><h3>삼국지 영걸전 복각 유광판 5.1</h3><p>레트로챔프의 실제 플레이 영상으로 유광판의 전투와 진행 방식을 확인해 보세요.</p><a class="button secondary" href="https://www.youtube.com/watch?v=y6F7YqeCCNE" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></div>
+  </div>
+</section>
+
+<div class="faces" role="img" aria-label="유비, 관우, 조조, 손견, 원소 등 게임 속 무장들의 얼굴"></div>
+
+<section class="dark" id="play">
+  <div class="wrap">
+    <h2>전장에서 마을까지</h2>
+    <div class="feature wide">
+      <img src="assets/battle.webp" alt="밤의 강가에서 부대들이 맞선 전투 화면. 오른쪽에 무장 상태판과 미니맵이 있다" width="1396" height="962" loading="lazy">
+      <div><h3>지형과 진형으로 푸는 전투</h3><p>진형 12종과 병종 상성, 무장끼리의 연계가 승부를 가릅니다. 공격과 책략은 결과를 미리 보고 결정하고, 5배속과 위임으로 빠르게 진행할 수도 있습니다.</p></div>
     </div>
-  </section>
-  <section id="updates" class="section updates">
-    <div class="wrap">
-      <div class="section-head"><div><p class="kicker">버전 정보</p><h2>유광판의 발자취.</h2></div></div>
-      <div id="timeline" class="timeline" aria-live="polite"></div>
+    <div class="pair">
+      <div class="feature"><img src="assets/street.webp" alt="상인과 주민이 오가는 마을 거리" width="768" height="480" loading="lazy"><h3>걸어 다니는 마을</h3><p>주민의 소문을 듣고 특산품을 삽니다. 주점에서는 무장과 이야기하며 마음을 얻어 등용합니다.</p></div>
+      <div class="feature"><img src="assets/branch.webp" alt="누구의 이야기를 따라갈지 고르는 장면" width="768" height="480" loading="lazy"><h3>선택으로 갈라지는 이야기</h3><p>누구를 따라갈지, 누구를 살릴지 고릅니다. 함께 싸운 무장끼리는 인연 장면이 열립니다.</p></div>
     </div>
-  </section>
-  <section id="download" class="section wrap download">
-    <div class="section-head"><div><p class="kicker">다운로드</p><h2>당신의 전장을 선택하세요.</h2></div><p>공식 배포처와 버전에 맞는 파일을 확인하세요.</p></div>
-    <div id="release-cards" class="release-grid" aria-live="polite"></div>
-    <div class="notice"><span aria-hidden="true">ⓘ</span><p>원작 게임 및 제작자 권리는 각 권리자에게 있습니다. 이 홈페이지는 유광판 팬 프로젝트를 위한 안내 공간입니다.</p></div>
-    <div class="verify">
-      <div><h3>다운로드 파일 확인</h3><p>공식 SHA-256 값과 파일의 실제 해시를 비교할 수 있습니다. 파일은 브라우저 안에서만 처리됩니다.</p></div>
-      <div class="verify-form">
-        <label for="hash-input">공식 SHA-256 (선택)</label><input id="hash-input" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="64자리 SHA-256 값 입력">
-        <label class="drop-zone" id="drop-zone" for="file-input"><strong>파일 선택 또는 끌어놓기</strong><span id="file-name">검사할 압축 파일을 선택하세요.</span></label><input id="file-input" type="file" class="visually-hidden">
-        <button class="button secondary" id="verify-button" disabled>해시 계산</button><div id="verify-result" role="status" aria-live="polite"></div><button class="copy-button" id="copy-button" hidden>해시 복사</button>
-      </div>
+    <div class="feature treasure"><div><h3>그 무장만의 전용 보물</h3><p>이름 있는 무장의 전용 보물은 공을 세우면 ★로 각성합니다. 무장도 각성해 새 특기를 얻습니다.</p></div><div class="shelf"><img src="assets/treasure.webp" alt="청룡언월도, 장팔사모, 방천화극 등 전용 보물 열두 가지와 각성한 모습" width="864" height="280" loading="lazy"></div></div>
+    <h3 class="modes-title">이야기 밖의 전장</h3>
+    <dl class="modes">
+      <div><dt>정벌</dt><dd>갈림길을 골라 세 구역의 보스를 넘는 연속 전투</dd></div>
+      <div><dt>고사 재현 퍼즐</dt><dd>역사의 장면을 정해진 규칙으로 푸는 여덟 판</dd></div>
+      <div><dt>적 진영 외전</dt><dd>본편의 적이 되어 싸우는 세 막, 아홉 전투</dd></div>
+      <div><dt>무술 대회</dt><dd>무장 여덟이 겨루는 일기토 토너먼트</dd></div>
+      <div><dt>자유 전투</dt><dd>이야기의 전장을 원하는 설정으로 다시</dd></div>
+      <div><dt>장수 관리</dt><dd>신무장을 만들고 얼굴과 능력치를 편집</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="red" id="download">
+  <div class="wrap">
+    <h2>내려받기</h2>
+    <p class="lead">무료입니다. 기존 세이브는 새 판에서도 이어집니다. <span data-ver></span></p>
+    <div class="files">
+      <a data-dl="windows" href="https://github.com/whitebeard-85/yeonggeoljeon/releases/latest"><b>PC</b><span>Windows 10 · 11<br>압축을 풀어 바로 실행</span><em data-size="windows">zip 파일</em></a>
+      <a data-dl="android" href="https://github.com/whitebeard-85/yeonggeoljeon/releases/latest"><b>안드로이드</b><span>5.0 이상<br>저장 공간 1.7GB 필요</span><em data-size="android">apk 파일</em></a>
     </div>
-  </section>
-  <section id="resources" class="section wrap resources">
-    <div class="section-head"><div><p class="kicker">공략 및 자료실</p><h2>전장을 준비하는 법.</h2></div></div>
-    <div class="resource-grid">
-      <article><span class="resource-type">초보자 가이드</span><h3>첫 출진 준비</h3><p>버전 확인, 세이브 백업, 기본 설치 안내를 먼저 확인하세요.</p><a href="#guide">설치 안내 보기 →</a></article>
-      <article><span class="resource-type">전술 가이드</span><h3>부대 운용의 기본</h3><p>아군의 역할을 분담하고 이동 범위와 지형, 아군 간 지원을 고려해 전투 계획을 세우세요.</p><details><summary>전투 준비 팁</summary><ul><li>출진 전 장비와 회복 수단을 확인합니다.</li><li>선봉과 지원 부대의 거리를 유지합니다.</li><li>전투 종료 후 다음 출진을 위해 세이브를 관리합니다.</li></ul></details></article>
-      <article><span class="resource-type">자료실</span><h3>버전별 자료</h3><p>확정된 버전 정보와 상세 변경사항은 배포 안내에서 확인할 수 있습니다.</p><a href="#updates">버전 정보 보기 →</a></article>
+    <details>
+      <summary>받은 파일이 맞는지 확인하기 (SHA-256)</summary>
+      <p>PowerShell에서 <code>Get-FileHash 파일이름</code>을 실행해 나온 값이 아래와 같은지 비교하세요.</p>
+      <dl id="hashes"></dl>
+    </details>
+    <p class="links"><a href="https://github.com/whitebeard-85/yeonggeoljeon/releases">모든 판 보기</a><a href="https://github.com/whitebeard-85/sanguo-gunungrok/releases">v1.0.71까지의 지난 판</a></p>
+  </div>
+</section>
+
+<section class="paper" id="news">
+  <div class="wrap split">
+    <div><h2>새 소식</h2><p class="lead">최근 판에서 바뀐 점입니다.</p></div>
+    <div id="notes"></div>
+  </div>
+</section>
+
+<section class="dark" id="install">
+  <div class="wrap">
+    <h2>설치와 문제 해결</h2>
+    <div class="pair steps">
+      <div><h3>PC</h3><ol><li>바탕 화면이나 문서처럼 쓰기가 되는 폴더에 zip을 풉니다. <code>C:\Program Files</code> 안은 저장이 막히니 피하세요.</li><li>압축을 푼 폴더에서 <b>삼국지 군웅록.exe</b>를 실행합니다.</li></ol></div>
+      <div><h3>안드로이드</h3><ol><li>APK를 받아 설치합니다. 출처를 알 수 없는 앱이라는 확인 창이 나오면 허용하세요.</li><li>처음 켤 때 게임 자료를 푸느라 오래 걸릴 수 있습니다.</li></ol></div>
     </div>
-  </section>
-  <section id="guide" class="section guide">
-    <div class="wrap guide-grid">
-      <div><p class="kicker">설치 안내</p><h2>시작하기 전에.</h2><p class="muted">정확한 설치 방법은 해당 버전의 배포 공지와 동봉 안내문을 우선해 주세요.</p></div>
-      <div class="faq">
-        <details open><summary>어떤 버전을 받으면 되나요?</summary><p>버전별 변경사항과 배포 안내를 비교한 뒤 선택하세요. 기존 세이브의 호환 여부는 버전별 안내를 확인하는 것이 좋습니다.</p></details>
-        <details><summary>기존에 설치한 파일은 어떻게 하나요?</summary><p>새 버전을 적용하기 전 기존 설치 폴더와 세이브 파일을 별도로 백업하세요. 배포 안내에 따라 새 폴더에 설치하거나 패치를 적용하세요.</p></details>
-        <details><summary>다운로드 파일에 문제가 있는 것 같아요.</summary><p>공식 배포처에서 다시 내려받고 공식 해시가 제공된 경우 위의 파일 확인 도구로 비교하세요. 오류가 계속되면 버전과 오류 내용을 정리해 프로젝트 운영자에게 전달해 주세요.</p></details>
-        <details><summary>유광판은 원작 제작사의 공식 제품인가요?</summary><p>아닙니다. 유광판 제작·운영자가 제공하는 팬 프로젝트입니다. 원작 제작사와 별개의 커뮤니티 프로젝트입니다.</p></details>
-      </div>
+    <div class="faq">
+      <details><summary>새 판으로 바꿀 때 세이브는 어떻게 옮기나요?</summary><p>PC는 예전 폴더의 <code>data\save</code> 폴더와 <code>ko_settings.lua</code>를 새 폴더에 복사합니다. 안드로이드는 지우지 말고 새 APK를 그대로 덮어 설치하세요. PC와 휴대폰 사이는 타이틀의 ‘저장 파일 옮기기’로 주고받습니다.</p></details>
+      <details><summary>백신이 게임을 막아요.</summary><p>잘못된 탐지로 보고 있습니다. 먼저 위의 SHA-256 값으로 이 페이지에서 받은 파일이 맞는지 확인하세요. 값이 같으면 Windows 보안의 보호 기록에서 해당 항목을 허용할 수 있습니다. 자세한 방법은 <a href="guide/">가이드</a>에 있습니다.</p></details>
+      <details><summary>아이폰에서도 되나요?</summary><p>지금은 PC와 안드로이드만 지원합니다.</p></details>
+      <details><summary>원작 제작사의 공식 제품인가요?</summary><p>아닙니다. 장료장군이 만들고 운영하는 비공식 팬 프로젝트입니다. 원작과 관련 상표의 권리는 각 권리자에게 있습니다.</p></details>
     </div>
-  </section>
+    <p class="links"><a href="guide/">전체 가이드 읽기</a><a href="https://www.youtube.com/watch?v=y6F7YqeCCNE" target="_blank" rel="noopener">유광판 5.1 플레이 영상 (레트로챔프)</a></p>
+  </div>
+</section>
 </main>
-<footer><div class="wrap footer-grid"><a class="brand" href="#top"><span class="seal">英</span><span>영걸전 <small>복각 유광판</small></span></a><p>유광판 프로젝트 · 장료장군<br><small>비공식 팬 프로젝트 · 원작 및 관련 상표는 각 권리자에게 귀속됩니다.</small></p><a class="top-link" href="#top">맨 위로 ↑</a></div></footer>
+<footer><img src="assets/seal.png" alt="" width="56" height="56" loading="lazy"><p>삼국지 군웅록 · 영걸전 복각 유광판<br>만든이 장료장군. 비공식 팬 프로젝트이며, 원작과 관련 상표의 권리는 각 권리자에게 있습니다.</p></footer>
+<script src="releases.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

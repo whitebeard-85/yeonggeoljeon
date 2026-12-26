@@ -11,6 +11,8 @@
 - 새 판: Releases에 `…-windows.zip`과 `…-android.apk`를 함께 올리면 홈페이지의 내려받기 단추, 용량, SHA-256, 새 소식이 저절로 바뀝니다. 새 소식에는 배포 글의 `## 바뀐 점` 부분이 나옵니다.
 - `releases.js`: GitHub에 물어보지 못할 때 쓰는 예비 정보입니다. 가끔 최신 판으로 맞춰 두면 됩니다.
 - `index.html`, `style.css`, `app.js`: 홈페이지
+- `updates/`: 업데이트 내역. v1.0.72까지는 `updates/history.js`에 있고, 그 뒤 판은 Releases에서 저절로 읽어 옵니다.
+- `notes.js`: 배포 글을 화면에 옮기는 공용 코드
 - `guide/`: 게임에 들어 있는 가이드의 온라인판
 - `assets/`: 게임 그림과 화면
 

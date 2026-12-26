@@ -2,25 +2,8 @@
 {
   const REPO = "whitebeard-85/yeonggeoljeon";
   const $$ = s => document.querySelectorAll(s);
-  const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+  const el = Notes.el, day = Notes.day;
   const kindOf = a => /\.zip$/i.test(a.name) ? "windows" : /\.apk$/i.test(a.name) ? "android" : "";
-  const day = s => new Date(s).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
-
-  // 배포 글에서 「바뀐 점」 부분만 꺼내 제목 · 목록 · 문단으로 옮긴다 (글자는 모두 textContent)
-  const notes = body => {
-    const out = document.createDocumentFragment();
-    let on = false, ul = null;
-    for (const raw of String(body || "").split(/\r?\n/)) {
-      const line = raw.trim().replace(/\*\*|`/g, "").replace(/「/g, "‘").replace(/」/g, "’").replace(/★ (?=[은는이가을를의에과와도])/g, "★");
-      if (/^## /.test(line)) { if (on) break; on = /바뀐 점/.test(line); continue; }
-      if (!on || !line) continue;
-      if (/^(기존 세이브를|v[\d.]+ ~|영걸전 · 원소전 · 손견전 · 무제전, 네)/.test(line)) break;
-      if (/^### /.test(line)) { ul = null; out.append(el("h4", line.slice(4))); }
-      else if (/^- /.test(line)) { if (!ul) { ul = el("ul"); out.append(ul); } ul.append(el("li", line.slice(2))); }
-      else { ul = null; out.append(el("p", line)); }
-    }
-    return out;
-  };
 
   const show = list => {
     const top = list.find(r => ["windows", "android"].every(k => r.assets.some(a => kindOf(a) === k)));
@@ -40,7 +23,7 @@
     document.querySelector("#notes").replaceChildren(...list.slice(0, 4).map(r => {
       const art = el("article"), h = el("h3", r.tag_name);
       h.append(el("span", day(r.published_at)));
-      art.append(h, notes(r.body));
+      art.append(h, Notes.render(Notes.changes(r.body)));
       return art;
     }));
   };

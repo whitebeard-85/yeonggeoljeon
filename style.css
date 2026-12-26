@@ -76,3 +76,27 @@ footer{display:flex;gap:18px;align-items:center;padding:34px max(5vw,18px) 44px;
   .shelf img{width:720px;max-width:none}.modes div{padding:14px 0 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 업데이트 내역 */
+[hidden]{display:none!important}
+nav a[aria-current]{color:var(--gold)}
+section.log-head{padding-block:clamp(40px,6vw,72px) clamp(28px,4vw,44px)}.log-head h1{font-size:clamp(42px,7vw,72px);margin:0}
+.find{display:flex;align-items:center;gap:14px;margin:28px 0 10px;max-width:560px}.find span{font-weight:700}
+.find input{flex:1;font:inherit;font-size:18px;padding:12px 14px;background:var(--paper);color:var(--ink);color-scheme:light;border:3px solid #b57a2c;border-radius:0}
+.find input::placeholder{color:#6d5236}.find input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main.log>section.paper{padding-top:clamp(28px,4vw,56px);min-height:60vh}
+.log-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.months{position:sticky;top:84px;align-self:start;display:grid;margin:0}.months a:hover{color:var(--red);text-decoration:underline}
+.months a{padding:8px 0}
+#list>section{padding:0}#list>section+section{margin-top:72px}
+#list h2{font-size:clamp(30px,4vw,42px);padding-bottom:14px;border-bottom:4px solid #4a2a12}#list h2 small{font:400 16px "IBM Plex Sans KR",sans-serif;color:inherit;margin-left:14px}
+#list article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-bottom:1px solid #4a2a1255;scroll-margin-top:72px}
+#list h3 span{display:block;font:400 15px/1.5 "IBM Plex Sans KR",sans-serif;margin-top:6px}
+#list h4,#notes h4{margin:20px 0 6px;font-size:18px}#list h4:first-child{margin-top:0}
+#list table{max-width:68ch}#list ul{margin:0;padding-left:20px;max-width:68ch}#list li{margin:0 0 10px}#list li ul,#notes li ul{margin:8px 0 0}#list div>p{margin-bottom:10px}
+@media(max-width:760px){
+  .log-body,#list article{grid-template-columns:minmax(0,1fr)}
+  .months{position:static;display:flex;flex-wrap:wrap;gap:4px 18px;width:auto;order:0;justify-content:flex-start}.months a{padding:10px 0}
+  #list h3 span{display:inline;margin-left:12px}#list article{scroll-margin-top:110px}#list>section+section{margin-top:52px}
+}
+table{border-collapse:collapse;margin:12px 0;font-size:16px}th,td{text-align:left;vertical-align:top;padding:7px 18px 7px 0;border-bottom:1px solid #4a2a1255}
